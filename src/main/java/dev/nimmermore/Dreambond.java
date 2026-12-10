@@ -144,7 +144,9 @@ public final class Dreambond {
         if (event.isCanceled()) return;
         for (var actor : event.getBattle().getActors()) {
             if (event.getBattle().getPlayers().stream().noneMatch(p -> p.getUUID().equals(actor.getUuid()))) continue;
-            for (var member : actor.getPokemonList()) {
+            for (var active : actor.getActivePokemon()) {
+                var member = active.getBattlePokemon();
+                if (member == null) continue;
                 var original = member.getOriginalPokemon();
                 if (!eligible(original) || !actor.getUuid().equals(original.getOwnerUUID()) || original.getFriendship() < 255 || original.getCurrentHealth() <= 0) continue;
                 boolean wasAwakened = awakened(original);
