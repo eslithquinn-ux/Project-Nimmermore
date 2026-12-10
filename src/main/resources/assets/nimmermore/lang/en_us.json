@@ -4,5 +4,7 @@
   "cobblemon.ability.dreambound": "Dreambound",
   "cobblemon.ability.dreambound.desc": "An unbreakable bond awakens a power beyond natural limits.",
   "cobblemon.type.soul": "Soul",
-  "cobblemon.type.glitch": "Glitch"
+  "cobblemon.type.glitch": "Glitch",
+  "nimmermore.species.dreambondtest.name": "Dreambond Test",
+  "nimmermore.species.dreambond_test.name": "Dreambond Test"
 }

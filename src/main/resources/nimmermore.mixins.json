@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.nimmermore.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SpeciesTypesMixin",
+    "FormDataTypesMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "SummarySoulIconMixin"
+  ]
+}
