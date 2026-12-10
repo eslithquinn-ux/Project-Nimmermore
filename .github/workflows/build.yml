@@ -1,3 +1,4 @@
+
 name: Build Nimmermore
 
 on:
@@ -23,7 +24,30 @@ jobs:
         with:
           gradle-version: '8.12.1'
 
-      - run: gradle build --stacktrace
+      - name: Fetch Cobblemon dependency
+        run: |
+          mkdir -p libs
+          python - <<'PYCODE'
+          import json, urllib.request, zipfile
+          req = urllib.request.Request(
+              'https://api.modrinth.com/v2/project/cobblemon/version',
+              headers={'User-Agent':'Nimmermore-build/0.2'}
+          )
+          versions = json.load(urllib.request.urlopen(req))
+          matches = [
+              f for v in versions for f in v['files']
+              if f['filename'] == 'Cobblemon-neoforge-1.8.4+1.21.1.jar'
+          ]
+          if not matches:
+              raise SystemExit('Cobblemon dependency not found')
+          urllib.request.urlretrieve(matches[0]['url'], 'libs/cobblemon.jar')
+          with zipfile.ZipFile('libs/cobblemon.jar') as jar:
+              assert 'com/cobblemon/mod/common/Cobblemon.class' in jar.namelist()
+          print('Cobblemon dependency verified!')
+          PYCODE
+
+      - name: Build Nimmermore
+        run: gradle build --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
