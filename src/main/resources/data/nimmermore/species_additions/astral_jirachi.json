@@ -201,6 +201,9 @@
         "special:heartstamp",
         "special:moonblast",
         "100:astralrupture"
+      ],
+      "pokedex": [
+        "cobblemon.species.jirachi-astral.desc"
       ]
     }
   ]

@@ -8,5 +8,7 @@
   "nimmermore.species.dreambondtest.name": "Dreambond Test",
   "nimmermore.species.dreambond_test.name": "Dreambond Test",
   "cobblemon.move.astralrupture": "Astral Rupture",
-  "cobblemon.move.astralrupture.desc": "The user fires a beam that fractures reality. This may lower the target's Special Defense."
+  "cobblemon.move.astralrupture.desc": "The user fires a beam that fractures reality. This may lower the target's Special Defense.",
+  "cobblemon.ui.pokedex.info.form.jirachi-astral": "Astral",
+  "cobblemon.species.jirachi-astral.desc": "Born beneath the enchanted skies of Nimmerland, Astral Jirachi embodies the ancient magic of its fairies. When its third eye opens, the boundaries between dreams and reality begin to unravel. Its wishes are not bound by fate, for even fate itself can be rewritten."
 }
