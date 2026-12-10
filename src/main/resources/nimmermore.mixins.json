@@ -8,7 +8,8 @@
     "FormDataTypesMixin",
     "ActionEffectsMixin",
     "TechnicalMachinesMixin",
-    "PokemonTeraTypeMixin"
+    "PokemonTeraTypeMixin",
+    "AstralRuptureTypeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

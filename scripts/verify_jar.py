@@ -50,8 +50,9 @@ with ZipFile(sys.argv[1]) as jar:
         for layer in variation["layers"]:
             assert layer["emissive"] and dimensions(asset(layer["texture"])) == atlas
         name = variation["poser"].split(":", 1)[1]
-        for sprite in variation["sprites"].values():
-            assert dimensions(asset(sprite)) == (32, 32)
+        assert not variation.get("sprites"), "Astral Jirachi must use native 3D portraits"
+        sprite_name = name + "_sprite.png"
+        assert dimensions(f"{assets}/textures/pokemon/0385_jirachi/{sprite_name}") == (32, 32)
         assert any(isinstance(cube["uv"], dict) for bone in bones.values() for cube in bone.get("cubes", []))
         poser = load(f"{bedrock}/posers/0385_jirachi/{name}.json")
         animations = load(f"{bedrock}/animations/0385_jirachi/{name}.animation.json")["animations"]

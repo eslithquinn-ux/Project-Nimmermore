@@ -15,11 +15,7 @@
           "texture": "nimmermore:textures/pokemon/0385_jirachi/astral_jirachi_emissive.png",
           "emissive": true
         }
-      ],
-      "sprites": {
-        "portrait": "nimmermore:textures/pokemon/0385_jirachi/astral_jirachi_sprite.png",
-        "profile": "nimmermore:textures/pokemon/0385_jirachi/astral_jirachi_sprite.png"
-      }
+      ]
     },
     {
       "aspects": [
@@ -35,11 +31,7 @@
           "texture": "nimmermore:textures/pokemon/0385_jirachi/astral_jirachi_lucid_emissive.png",
           "emissive": true
         }
-      ],
-      "sprites": {
-        "portrait": "nimmermore:textures/pokemon/0385_jirachi/astral_jirachi_lucid_sprite.png",
-        "profile": "nimmermore:textures/pokemon/0385_jirachi/astral_jirachi_lucid_sprite.png"
-      }
+      ]
     }
   ]
 }
