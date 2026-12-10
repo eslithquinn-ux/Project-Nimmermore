@@ -63,7 +63,8 @@
   },
   "implemented": true,
   "labels": [
-    "gen1"
+    "gen1",
+    "soulbond"
   ],
   "maleRatio": 0.875,
   "moves": [
@@ -78,5 +79,6 @@
   ],
   "primaryType": "normal",
   "shoulderMountable": false,
-  "weight": 65
+  "weight": 65,
+  "secondaryType": "fairy"
 }
