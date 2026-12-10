@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="nimmermore"
+version="0.1.0-alpha"
+displayName="Project: Nimmermore"
+authors="Esmae"
+description='''A custom Cobblemon expansion.'''
+[[dependencies.nimmermore]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.265,21.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.nimmermore]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.nimmermore]]
+modId="cobblemon"
+type="required"
+versionRange="[1.8.4,1.8.5)"
+ordering="AFTER"
+side="BOTH"
