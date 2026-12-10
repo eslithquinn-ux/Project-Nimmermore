@@ -32,6 +32,9 @@ import java.util.function.Consumer;
 public final class Dreambond {
     private static final String ASPECT = "nimmermore-dreambound";
     private static final String TEST = "nimmermore:dreambond_test";
+    // Match Mega Showdown 1.4's mega_evolution effect timing.
+    private static final float AWAKEN_FORM_SECONDS = 6.3f;
+    private static final float AWAKEN_CRY_SECONDS = 7.9f;
     private static final WeakHashMap<Pokemon, Long> animationUntil = new WeakHashMap<>();
     private static final java.util.Set<java.util.UUID> tradeResets = new HashSet<>();
     private Dreambond() {}
@@ -186,7 +189,7 @@ public final class Dreambond {
         if (p.getCurrentHealth() <= 0) return message(player,"This Pokemon has fainted.",0);
         animationUntil.put(p, now + 206L);
         awakeningEffect(entity);
-        entity.after(8.0f, () -> {
+        entity.after(AWAKEN_FORM_SECONDS, () -> {
             if (p.getEntity() == entity && entity.isAlive() && !entity.isBattling()
                 && player.getUUID().equals(p.getOwnerUUID()) && p.getFriendship() >= 255 && p.getCurrentHealth() > 0) {
                 set(p,true);
@@ -194,7 +197,7 @@ public final class Dreambond {
             }
             return Unit.INSTANCE;
         });
-        entity.after(8.2f, () -> {
+        entity.after(AWAKEN_CRY_SECONDS, () -> {
             if (p.getEntity() == entity && entity.isAlive() && awakened(p) && !entity.isBattling())
                 entity.playAnimation("cry", List.of());
             return Unit.INSTANCE;
