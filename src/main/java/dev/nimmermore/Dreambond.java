@@ -173,17 +173,11 @@ public final class Dreambond {
         long now = player.serverLevel().getGameTime();
         if (animationUntil.getOrDefault(p, 0L) > now) return message(player,"Dreambond animation is still playing.",0);
         if (awakened(p)) {
+            if (entity.isBattling() || p.getCurrentHealth() <= 0) return message(player,"Cannot revert Dreambond right now.",0);
             animationUntil.put(p, now + 20L);
             reversionEffect(entity);
-            entity.after(1.0f, () -> {
-                if (p.getEntity() == entity && entity.isAlive() && !entity.isBattling()
-                    && player.getUUID().equals(p.getOwnerUUID()) && p.getCurrentHealth() > 0 && awakened(p)) {
-                    set(p,false);
-                    message(player,"Dreambond reverted.",1);
-                }
-                return Unit.INSTANCE;
-            });
-            return message(player,"Dreambond reverting...",1);
+            set(p, false);
+            return message(player,"Dreambond reverted.",1);
         }
         if (p.getFriendship() < 255) return message(player,"Dreambond requires 255 friendship. Current: " + p.getFriendship(),0);
         if (p.getCurrentHealth() <= 0) return message(player,"This Pokemon has fainted.",0);
