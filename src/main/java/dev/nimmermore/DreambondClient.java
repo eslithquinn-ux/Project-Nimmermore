@@ -42,7 +42,7 @@ public final class DreambondClient {
   if (!"nimmermore:dreambond_test".equals(p.getSpecies().getResourceIdentifier().toString())) return;
   event.getOptions().values().removeIf(option -> option.getTooltipText().equals("mega_showdown.ui.mega_evolve"));
   boolean active = p.getAspects().contains("nimmermore-dreambound") || Dreambond.awakened(p);
-  event.addFillingOption(new InteractWheelOption(ResourceLocation.fromNamespaceAndPath("mega_showdown","textures/gui/interact/mega_evolve_wheel.png"), null, true, active ? "nimmermore.ui.revert" : "nimmermore.ui.dreambond", () -> new Vector3f(0.718f,0.608f,0.980f), () -> {
+  event.addFillingOption(new InteractWheelOption(ResourceLocation.fromNamespaceAndPath("nimmermore","textures/gui/interact/dreambond_wheel.png"), null, true, active ? "nimmermore.ui.revert" : "nimmermore.ui.dreambond", () -> new Vector3f(0.718f,0.608f,0.980f), () -> {
    var mc = Minecraft.getInstance();
    if (mc.getConnection()!=null) mc.getConnection().sendCommand("dreambond " + commandSlot);
    mc.setScreen(null);
