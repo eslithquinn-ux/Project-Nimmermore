@@ -1,0 +1,79 @@
+{
+  "abilities": [
+    "runaway",
+    "adaptability",
+    "h:anticipation"
+  ],
+  "aspects": [],
+  "baseExperienceYield": 65,
+  "baseFriendship": 50,
+  "baseScale": 0.5,
+  "baseStats": {
+    "attack": 55,
+    "defence": 50,
+    "hp": 55,
+    "special_attack": 45,
+    "special_defence": 65,
+    "speed": 55
+  },
+  "catchRate": 45,
+  "drops": {
+    "amount": 0,
+    "entries": []
+  },
+  "eggCycles": 35,
+  "eggGroups": [
+    "field"
+  ],
+  "evYield": {
+    "attack": 0,
+    "defence": 0,
+    "hp": 0,
+    "special_attack": 0,
+    "special_defence": 1,
+    "speed": 0
+  },
+  "evolutions": [],
+  "experienceGroup": "medium_fast",
+  "forms": [
+    {
+      "name": "Dreambound",
+      "aspects": [
+        "nimmermore-dreambound"
+      ],
+      "baseStats": {
+        "hp": 55,
+        "attack": 75,
+        "defence": 70,
+        "special_attack": 75,
+        "special_defence": 85,
+        "speed": 75
+      },
+      "battleOnly": false
+    }
+  ],
+  "height": 3,
+  "hitbox": {
+    "fixed": false,
+    "height": 1,
+    "width": 0.9
+  },
+  "implemented": true,
+  "labels": [
+    "gen1"
+  ],
+  "maleRatio": 0.875,
+  "moves": [
+    "1:tackle",
+    "1:growl",
+    "1:quickattack"
+  ],
+  "name": "Dreambond Test",
+  "nationalPokedexNumber": 19999,
+  "pokedex": [
+    "Development-only Dreambond test species."
+  ],
+  "primaryType": "normal",
+  "shoulderMountable": false,
+  "weight": 65
+}

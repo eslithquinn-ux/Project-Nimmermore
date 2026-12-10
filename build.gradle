@@ -3,9 +3,15 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.107'
 }
 group = 'dev.nimmermore'
-version = '0.1.0-alpha'
+version = '0.2.0-alpha'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 neoForge {
     version = '21.1.265'
     mods { nimmermore { sourceSet sourceSets.main } }
+}
+
+repositories { mavenCentral() }
+dependencies {
+    compileOnly files('libs/cobblemon.jar')
+    compileOnly 'org.jetbrains.kotlin:kotlin-stdlib:2.1.20'
 }

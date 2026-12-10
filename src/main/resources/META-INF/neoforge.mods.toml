@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="nimmermore"
-version="0.1.0-alpha"
+version="0.2.0-alpha"
 displayName="Project: Nimmermore"
 authors="Esmae"
 description='''A custom Cobblemon expansion.'''
