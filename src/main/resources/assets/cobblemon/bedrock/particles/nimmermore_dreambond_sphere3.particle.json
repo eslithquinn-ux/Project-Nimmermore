@@ -1,0 +1,71 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "cobblemon:nimmermore_dreambond_sphere3",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particles/generic/orb/largefadeorb"
+      }
+    },
+    "components": {
+      "minecraft:emitter_local_space": {
+        "position": true,
+        "rotation": false
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 100
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.9
+      },
+      "minecraft:emitter_shape_point": {},
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": 0.9
+      },
+      "minecraft:particle_motion_parametric": {
+        "relative_position": [
+          "math.sin(v.particle_random_1*360)*math.sin(v.particle_random_2*360+v.particle_age*25) * 1.2 * math.max(1, q.entity_size / 1)",
+          "math.cos(v.particle_random_1*360) * 1.2 * math.max(1, q.entity_size / 1) + 1",
+          "math.sin(v.particle_random_1*360)*math.cos(v.particle_random_2*360+v.particle_age*25) * 1.2 * math.max(1, q.entity_size / 1)"
+        ]
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "0.2 * v.particle_age * math.max(1, q.entity_size / 1)",
+          "0.2 * v.particle_age * math.max(1, q.entity_size / 1)"
+        ],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 143,
+          "texture_height": 13,
+          "flipbook": {
+            "base_UV": [
+              0,
+              0
+            ],
+            "size_UV": [
+              13,
+              13
+            ],
+            "step_UV": [
+              13,
+              0
+            ],
+            "max_frame": 8,
+            "stretch_to_lifetime": true
+          }
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": {
+          "interpolant": "v.particle_age / v.particle_lifetime",
+          "gradient": {
+            "0.0": "#FFE9DDF9",
+            "1.0": "#FF9BBAFF"
+          }
+        }
+      }
+    }
+  }
+}

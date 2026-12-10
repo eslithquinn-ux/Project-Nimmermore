@@ -17,7 +17,7 @@
       },
       "sphere1": {
         "particle_effect": {
-          "effect": "cobblemon:mega_evolution_sphere1",
+          "effect": "cobblemon:nimmermore_dreambond_sphere1",
           "type": "emitter_bound"
         }
       },
@@ -35,13 +35,13 @@
       },
       "sphere2": {
         "particle_effect": {
-          "effect": "cobblemon:mega_evolution_sphere2",
+          "effect": "cobblemon:nimmermore_dreambond_sphere2",
           "type": "emitter_bound"
         }
       },
       "sphere3": {
         "particle_effect": {
-          "effect": "cobblemon:mega_evolution_sphere3",
+          "effect": "cobblemon:nimmermore_dreambond_sphere3",
           "type": "emitter_bound"
         }
       },
