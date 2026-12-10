@@ -1,0 +1,37 @@
+{
+  "species": "cobblemon:jirachi",
+  "order": 1,
+  "variations": [
+    {
+      "aspects": [
+        "astral"
+      ],
+      "poser": "nimmermore:astral_jirachi",
+      "model": "nimmermore:astral_jirachi.geo",
+      "texture": "nimmermore:textures/pokemon/0385_jirachi/astral_jirachi_base.png",
+      "layers": [
+        {
+          "name": "astral_glow",
+          "texture": "nimmermore:textures/pokemon/0385_jirachi/astral_jirachi_emissive.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "astral",
+        "shiny"
+      ],
+      "poser": "nimmermore:astral_jirachi_lucid",
+      "model": "nimmermore:astral_jirachi_lucid.geo",
+      "texture": "nimmermore:textures/pokemon/0385_jirachi/astral_jirachi_lucid_base.png",
+      "layers": [
+        {
+          "name": "lucid_glow",
+          "texture": "nimmermore:textures/pokemon/0385_jirachi/astral_jirachi_lucid_emissive.png",
+          "emissive": true
+        }
+      ]
+    }
+  ]
+}
