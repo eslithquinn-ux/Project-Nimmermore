@@ -1,11 +1,16 @@
 # Astral Jirachi development integration
 
 The regional form uses Cobblemon's species additions for Jirachi. The resolver selects normal and
-Lucid textures, emissive layers, models and posers from the same Astral form. The shipped Bedrock files
-were exported from the normal and shiny ribbon-fan-focus Blockbench models. Both model exports include
-the third-eye locator, permanent idle glitch animations and particle effects. The client’s geometry
-loader uses Cobblemon’s model baker and retains the Blockbench UV coordinates for each face. The
-resolver also registers the approved portrait and profile sprites for both palettes.
+Lucid textures, emissive layers, models and posers from the same Astral form. The runtime
+assets come from the revised normal and Lucid Blockbench models. Both retain the corrected
+middle-bone rest rotation, per-face UVs, the third-eye locator, and permanent glitch effects.
+The exporter converts Blockbench rotations to Bedrock coordinates and samples Bézier curves
+into Bedrock keyframes. Step holds, Catmull–Rom interpolation and MoLang expressions stay in
+the exported animations.
+
+The Astral posers bind to the native Jirachi motion edited into each source model. This keeps
+idle, walking, sleep, battle actions, blinking and shoulder poses available on clients without
+a separate Jirachi resource pack. Both forms use live 3D portraits.
 
 The move timelines use Cobblemon's battle target locators. The `astral_third_eye_beams` label selects
 the Astral timelines. An existing native beam retains its elemental particle effects and sounds, with

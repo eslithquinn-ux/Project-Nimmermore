@@ -46,6 +46,8 @@ with ZipFile(sys.argv[1]) as jar:
         geometry, = load(f"{bedrock}/models/0385_jirachi/{model}.json")["minecraft:geometry"]
         bones = {bone["name"]: bone for bone in geometry["bones"]}
         assert geometry["description"]["identifier"].islower()
+        assert bones["middle"]["parent"] == "head"
+        assert bones["middle"]["rotation"] == [22.5, 0, 0], "Incorrect middle bone rest rotation"
         assert all(name == name.lower() for name in bones)
         assert all(name == name.lower() for bone in bones.values() for name in bone.get("locators", {}))
         assert all(bone.get("parent") in bones or "parent" not in bone for bone in bones.values())
@@ -67,12 +69,10 @@ with ZipFile(sys.argv[1]) as jar:
         animation_references = list(poser["animations"].values())
         for pose in poser["poses"].values():
             animation_references.extend(pose["animations"])
+            animation_references.extend(pose.get("quirks", []))
         for group, clip in re.findall(r"bedrock\w*\('([^']+)', '([^']+)'", "\n".join(animation_references)):
             assert group == group.lower() and clip == clip.lower()
-            if group == "jirachi":
-                assert clip in {"ground_idle", "battle_idle", "ground_walk", "sleep", "left_shoulder", "right_shoulder", "blink", "cry", "recoil", "faint", "physical", "special", "status", "signature"}
-            else:
-                assert f"animation.{group}.{clip}" in animations
+            assert group == name and f"animation.{group}.{clip}" in animations
         for move, clip in poser["animations"].items():
             if move != "beam" and "'astral_beam'" in clip:
                 assert f"data/nimmermore/action_effects/moves/astral_beam_{move}.json" in files
