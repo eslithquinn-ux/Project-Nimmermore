@@ -6,6 +6,8 @@ import com.cobblemon.mod.common.api.events.CobblemonEvents;
 import com.cobblemon.mod.common.api.events.battles.BattleStartedEvent;
 import com.cobblemon.mod.common.api.events.battles.BattleFaintedEvent;
 import com.cobblemon.mod.common.api.events.pokemon.PokemonFaintedEvent;
+import com.cobblemon.mod.common.api.events.pokemon.FriendshipUpdatedEvent;
+import com.cobblemon.mod.common.api.events.pokemon.TradeEvent;
 import com.cobblemon.mod.common.battles.BattleRegistry;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -31,6 +33,7 @@ public final class Dreambond {
     private static final String ASPECT = "nimmermore-dreambound";
     private static final String TEST = "nimmermore:dreambond_test";
     private static final WeakHashMap<Pokemon, Long> animationUntil = new WeakHashMap<>();
+    private static final java.util.Set<java.util.UUID> tradeResets = new HashSet<>();
     private Dreambond() {}
     private static void awakeningEffect(PokemonEntity entity) {
         if (!(entity.level() instanceof ServerLevel level)) return;
@@ -49,12 +52,50 @@ public final class Dreambond {
             SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1.0f, 1.0f);
     }
     public static void init() {
+        CobblemonEvents.TRADE_EVENT_POST.subscribe(Priority.LOWEST,
+            (Consumer<TradeEvent.Post>) Dreambond::afterTrade);
+        CobblemonEvents.FRIENDSHIP_UPDATED.subscribe(Priority.LOWEST,
+            (Consumer<FriendshipUpdatedEvent>) Dreambond::lockFriendship);
         CobblemonEvents.BATTLE_STARTED_PRE.subscribe(Priority.LOWEST,
             (Consumer<BattleStartedEvent.Pre>) Dreambond::beforeBattle);
         CobblemonEvents.POKEMON_FAINTED.subscribe(Priority.LOWEST,
             (Consumer<PokemonFaintedEvent>) event -> revertFainted(event.getPokemon(), true));
         CobblemonEvents.BATTLE_FAINTED.subscribe(Priority.LOWEST,
             (Consumer<BattleFaintedEvent>) Dreambond::battleFainted);
+    }
+    // Nimmermore species are owned by this namespace. Regional variants of
+    // canonical species must be explicitly registered as species/aspect pairs.
+    private static final java.util.Map<String, String> ASTRAL_FRIENDSHIP_FORMS = java.util.Map.of();
+    private static boolean friendshipEligible(Pokemon p) {
+        var id = p.getSpecies().getResourceIdentifier();
+        if ("nimmermore".equals(id.getNamespace())) return true;
+        var aspect = ASTRAL_FRIENDSHIP_FORMS.get(id.toString());
+        return aspect != null && p.getAspects().contains(aspect);
+    }
+    private static void lockFriendship(FriendshipUpdatedEvent event) {
+        var p = event.getPokemon();
+        if (tradeResets.contains(p.getUuid())) {
+            event.setNewFriendship(0);
+            return;
+        }
+        if (friendshipEligible(p) && p.getFriendship() >= 255 && event.getNewFriendship() < 255)
+            event.setNewFriendship(255);
+    }
+    private static void afterTrade(TradeEvent.Post event) {
+        resetTradedPokemon(event.getTradeParticipant1Pokemon());
+        resetTradedPokemon(event.getTradeParticipant2Pokemon());
+    }
+    private static void resetTradedPokemon(Pokemon p) {
+        if (!friendshipEligible(p)) return;
+        tradeResets.add(p.getUuid());
+        try {
+            animationUntil.remove(p);
+            if (awakened(p)) set(p, false);
+            p.setOriginalTrainerFriendship$common(null);
+            p.setFriendship(0, true);
+        } finally {
+            tradeResets.remove(p.getUuid());
+        }
     }
     // Explicit allowlist. Add future species/form pairs here; never match ordinary species alone.
     static boolean eligible(Pokemon p) {
@@ -129,15 +170,23 @@ public final class Dreambond {
         long now = player.serverLevel().getGameTime();
         if (animationUntil.getOrDefault(p, 0L) > now) return message(player,"Dreambond animation is still playing.",0);
         if (awakened(p)) {
+            animationUntil.put(p, now + 20L);
             reversionEffect(entity);
-            set(p,false);
-            return message(player,"Dreambond reverted.",1);
+            entity.after(1.0f, () -> {
+                if (p.getEntity() == entity && entity.isAlive() && !entity.isBattling()
+                    && player.getUUID().equals(p.getOwnerUUID()) && p.getCurrentHealth() > 0 && awakened(p)) {
+                    set(p,false);
+                    message(player,"Dreambond reverted.",1);
+                }
+                return Unit.INSTANCE;
+            });
+            return message(player,"Dreambond reverting...",1);
         }
         if (p.getFriendship() < 255) return message(player,"Dreambond requires 255 friendship. Current: " + p.getFriendship(),0);
         if (p.getCurrentHealth() <= 0) return message(player,"This Pokemon has fainted.",0);
         animationUntil.put(p, now + 206L);
         awakeningEffect(entity);
-        entity.after(6.3f, () -> {
+        entity.after(8.0f, () -> {
             if (p.getEntity() == entity && entity.isAlive() && !entity.isBattling()
                 && player.getUUID().equals(p.getOwnerUUID()) && p.getFriendship() >= 255 && p.getCurrentHealth() > 0) {
                 set(p,true);
@@ -145,7 +194,7 @@ public final class Dreambond {
             }
             return Unit.INSTANCE;
         });
-        entity.after(7.9f, () -> {
+        entity.after(8.2f, () -> {
             if (p.getEntity() == entity && entity.isAlive() && awakened(p) && !entity.isBattling())
                 entity.playAnimation("cry", List.of());
             return Unit.INSTANCE;
