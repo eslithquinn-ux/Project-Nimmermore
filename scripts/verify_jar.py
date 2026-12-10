@@ -70,7 +70,7 @@ with ZipFile(sys.argv[1]) as jar:
         for group, clip in re.findall(r"bedrock\w*\('([^']+)', '([^']+)'", "\n".join(animation_references)):
             assert group == group.lower() and clip == clip.lower()
             if group == "jirachi":
-                assert clip in {"ground_idle", "battle_idle", "ground_walk", "sleep", "left_shoulder", "right_shoulder", "blink"}
+                assert clip in {"ground_idle", "battle_idle", "ground_walk", "sleep", "left_shoulder", "right_shoulder", "blink", "cry", "recoil", "faint", "physical", "special", "status", "signature"}
             else:
                 assert f"animation.{group}.{clip}" in animations
         for move, clip in poser["animations"].items():
