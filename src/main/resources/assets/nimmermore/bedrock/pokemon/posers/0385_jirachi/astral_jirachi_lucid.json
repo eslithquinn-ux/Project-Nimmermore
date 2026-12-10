@@ -1,0 +1,109 @@
+{
+  "rootBone": "jirachi",
+  "portraitScale": 1,
+  "portraitTranslation": [
+    0,
+    0.2,
+    0
+  ],
+  "profileScale": 0.9,
+  "profileTranslation": [
+    0,
+    0.1,
+    0
+  ],
+  "animations": {
+    "cry": "q.bedrock_stateful('astral_jirachi_lucid', 'cry')",
+    "recoil": "q.bedrock_stateful('astral_jirachi_lucid', 'recoil')",
+    "faint": "q.bedrock_primary('astral_jirachi_lucid', 'faint', q.curve('one'))",
+    "physical": "q.bedrock_primary('astral_jirachi_lucid', 'physical', q.curve('symmetrical_wide'))",
+    "special": "q.bedrock_primary('astral_jirachi_lucid', 'special', q.curve('symmetrical_wide'))",
+    "status": "q.bedrock_primary('astral_jirachi_lucid', 'status', q.curve('symmetrical_wide'))",
+    "beam": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "hyperbeam": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "flashcannon": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "chargebeam": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "signalbeam": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "icebeam": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "aurorabeam": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "solarbeam": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "steelbeam": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "meteorbeam": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "psybeam": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "prismaticlaser": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "photongeyser": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "eternabeam": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "zapcannon": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "terrainpulse": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "waterpulse": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "darkpulse": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "dragonpulse": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "originpulse": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "armorcanon": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "tachyoncutter": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "electroshot": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "powergem": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "doomdesire": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "futuresight": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "aurasphere": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "energyball": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "shadowball": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "thunderbolt": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "dazzlinggleam": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "terablast": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "mistball": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "lusterpurge": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "psyshock": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))",
+    "psychicnoise": "q.bedrock_primary('astral_jirachi_lucid', 'astral_beam', q.curve('symmetrical_wide'))"
+  },
+  "poses": {
+    "battle-standing": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "HOVER",
+        "NONE"
+      ],
+      "isBattle": true,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('astral_jirachi_lucid', 'battle_idle')",
+        "q.bedrock('astral_jirachi_lucid', 'astral_glitch_idle')"
+      ]
+    },
+    "standing": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "HOVER",
+        "NONE",
+        "PORTRAIT",
+        "PROFILE"
+      ],
+      "isBattle": false,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('astral_jirachi_lucid', 'ground_idle')",
+        "q.bedrock('astral_jirachi_lucid', 'astral_glitch_idle')"
+      ]
+    },
+    "walking": {
+      "poseTypes": [
+        "WALK"
+      ],
+      "animations": [
+        "q.bedrock('astral_jirachi_lucid', 'ground_walk')",
+        "q.bedrock('astral_jirachi_lucid', 'astral_glitch_idle')"
+      ]
+    },
+    "sleeping": {
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "animations": [
+        "q.bedrock('astral_jirachi_lucid', 'sleep')",
+        "q.bedrock('astral_jirachi_lucid', 'astral_glitch_idle')"
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "target": "cobblemon:jirachi",
+  "features": [
+    "astral"
+  ],
+  "forms": [
+    {
+      "name": "Astral",
+      "aspects": [
+        "astral"
+      ],
+      "primaryType": "steel",
+      "secondaryType": "psychic",
+      "battleOnly": false,
+      "labels": [
+        "gen3",
+        "mythical",
+        "astral_form"
+      ]
+    }
+  ]
+}
