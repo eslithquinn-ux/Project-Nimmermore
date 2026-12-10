@@ -40,7 +40,7 @@ public final class Dreambond {
     private Dreambond() {}
     private static void awakeningEffect(PokemonEntity entity) {
         if (!(entity.level() instanceof ServerLevel level)) return;
-        var id = ResourceLocation.fromNamespaceAndPath("cobblemon", "mega_evolution");
+        var id = ResourceLocation.fromNamespaceAndPath("cobblemon", "nimmermore_dreambond");
         new SpawnSnowstormEntityParticlePacket(id, entity.getId(), List.of("root"), null, List.of())
             .sendToPlayersAround(entity.getX(), entity.getY(), entity.getZ(), 64.0, level.dimension(), player -> false);
         level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),

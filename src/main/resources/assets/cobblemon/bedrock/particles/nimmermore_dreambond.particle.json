@@ -1,0 +1,216 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "cobblemon:nimmermore_dreambond",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particles/invisible"
+      }
+    },
+    "events": {
+      "buildup": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_buildup",
+          "type": "emitter_bound"
+        }
+      },
+      "sphere1": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_sphere1",
+          "type": "emitter_bound"
+        }
+      },
+      "trail": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_trail",
+          "type": "emitter_bound"
+        }
+      },
+      "inward_godrays": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_inward_godrays",
+          "type": "emitter_bound"
+        }
+      },
+      "sphere2": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_sphere2",
+          "type": "emitter_bound"
+        }
+      },
+      "sphere3": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_sphere3",
+          "type": "emitter_bound"
+        }
+      },
+      "outward_godrays": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_outward_godrays",
+          "type": "emitter_bound"
+        }
+      },
+      "bursttrail": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_bursttrail",
+          "type": "emitter_bound"
+        }
+      },
+      "burst2": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_burst2",
+          "type": "emitter_bound"
+        }
+      },
+      "scythe1": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_scythe1",
+          "type": "emitter_bound"
+        }
+      },
+      "scythe2": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_scythe2",
+          "type": "emitter_bound"
+        }
+      },
+      "scythe3": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_scythe3",
+          "type": "emitter_bound"
+        }
+      },
+      "sparkleburst": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_sparkleburst",
+          "type": "emitter_bound"
+        }
+      },
+      "dust": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_dust",
+          "type": "emitter_bound"
+        }
+      },
+      "disc": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_disc",
+          "type": "emitter_bound"
+        }
+      },
+      "disc1": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_disc1",
+          "type": "emitter_bound"
+        }
+      },
+      "disc2": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_disc2",
+          "type": "emitter_bound"
+        }
+      },
+      "disc3": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_disc3",
+          "type": "emitter_bound"
+        }
+      },
+      "disc4": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_disc4",
+          "type": "emitter_bound"
+        }
+      },
+      "endtrail": {
+        "particle_effect": {
+          "effect": "cobblemon:mega_evolution_endtrail",
+          "type": "emitter_bound"
+        }
+      },
+      "icon": {
+        "particle_effect": {
+          "effect": "cobblemon:nimmermore_soulbond_icon",
+          "type": "emitter_bound"
+        }
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 1
+      },
+      "minecraft:particle_initial_speed": 0,
+      "minecraft:emitter_local_space": {
+        "position": true,
+        "rotation": true
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 8
+      },
+      "minecraft:emitter_lifetime_events": {
+        "creation_event": "buildup",
+        "timeline": {
+          "1.00": [
+            "sphere1",
+            "trail"
+          ],
+          "1.10": "inward_godrays",
+          "4.00": "sphere2",
+          "5.20": [
+            "sphere3",
+            "outward_godrays"
+          ],
+          "6.00": [
+            "bursttrail",
+            "burst2"
+          ],
+          "6.20": [
+            "scythe1",
+            "scythe2",
+            "scythe3",
+            "sparkleburst",
+            "dust",
+            "disc",
+            "disc1",
+            "disc2",
+            "disc3",
+            "disc4",
+            "endtrail"
+          ],
+          "7.60": "icon"
+        }
+      },
+      "minecraft:emitter_shape_point": {
+        "offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "0.7 * math.max(q.entity_size, 1)"
+      },
+      "minecraft:particle_motion_dynamic": {},
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          0.2,
+          0.2
+        ],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 16,
+          "texture_height": 16,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            16,
+            16
+          ]
+        }
+      }
+    }
+  }
+}
