@@ -17,11 +17,10 @@ public abstract class AstralRuptureTypeMixin {
     @Shadow @Final @Mutable private ElementalType elementalType;
 
     // Correct the actual move metadata, not just a single GUI icon.
-    // Leave all other moves and dummy templates untouched.
+    // Leave all other moves untouched.
     @Inject(method = "<init>", at = @At("RETURN"))
     private void nimmermore$restoreGlitchType(CallbackInfo ci) {
         if (!"astralrupture".equalsIgnoreCase(name)) return;
-        if (((Object) this) instanceof MoveTemplate.Dummy) return;
         ElementalType glitch = ElementalTypes.get("glitch");
         if (glitch != null) elementalType = glitch;
     }
