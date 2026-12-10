@@ -10,12 +10,25 @@
         "astral"
       ],
       "primaryType": "steel",
-      "secondaryType": "psychic",
+      "secondaryType": "fairy",
       "battleOnly": false,
       "labels": [
         "gen3",
         "mythical",
         "astral_form"
+      ],
+      "baseStats": {
+        "hp": 127,
+        "attack": 77,
+        "defence": 117,
+        "special_attack": 177,
+        "special_defence": 147,
+        "speed": 132
+      },
+      "abilities": [
+        "serenegrace",
+        "magicguard",
+        "h:adaptability"
       ]
     }
   ]
