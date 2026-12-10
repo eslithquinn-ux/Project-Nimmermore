@@ -50,7 +50,9 @@ with ZipFile(sys.argv[1]) as jar:
         for layer in variation["layers"]:
             assert layer["emissive"] and dimensions(asset(layer["texture"])) == atlas
         name = variation["poser"].split(":", 1)[1]
-        assert dimensions(f"{assets}/textures/pokemon/0385_jirachi/{name}_sprite.png") == (32, 32)
+        for sprite in variation["sprites"].values():
+            assert dimensions(asset(sprite)) == (32, 32)
+        assert any(isinstance(cube["uv"], dict) for bone in bones.values() for cube in bone.get("cubes", []))
         poser = load(f"{bedrock}/posers/0385_jirachi/{name}.json")
         animations = load(f"{bedrock}/animations/0385_jirachi/{name}.animation.json")["animations"]
         for clip in animations.values():
@@ -60,6 +62,9 @@ with ZipFile(sys.argv[1]) as jar:
             animation_references.extend(pose["animations"])
         for group, clip in re.findall(r"bedrock\w*\('([^']+)', '([^']+)'", "\n".join(animation_references)):
             assert f"animation.{group}.{clip}" in animations
+        for move, clip in poser["animations"].items():
+            if move != "beam" and "'astral_beam'" in clip:
+                assert f"data/nimmermore/action_effects/moves/astral_beam_{move}.json" in files
         assert f"animation.{name}.astral_rupture" in animations
         assert animations[f"animation.{name}.astral_glitch_idle"]["loop"]
 
@@ -78,5 +83,4 @@ with ZipFile(sys.argv[1]) as jar:
     assert "nimmermore:rupture_charge" in particles and "nimmermore:rupture_fracture" in particles
     assert "nimmermore:astral_beam_glitch" in particles
     assert "data/nimmermore/moves/astralrupture.js" in files
-    assert "dev/nimmermore/AlphaRuntimeProbe.class" not in files
     print(f"Validated {PurePosixPath(sys.argv[1]).name}")

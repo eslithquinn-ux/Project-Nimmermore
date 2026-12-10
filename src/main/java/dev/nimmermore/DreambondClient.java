@@ -17,6 +17,7 @@ import java.util.function.Consumer;
 public final class DreambondClient {
  @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
   event.enqueueWork(() -> {
+   dev.nimmermore.client.FaceUvModels.register();
    CobblemonEvents.POKEMON_INTERACTION_GUI_CREATION.subscribe(Priority.LOWEST, (Consumer<PokemonInteractionGUICreationEvent>) DreambondClient::wheel);
    com.mojang.logging.LogUtils.getLogger().info("Nimmermore Dreambond wheel listener registered");
   });

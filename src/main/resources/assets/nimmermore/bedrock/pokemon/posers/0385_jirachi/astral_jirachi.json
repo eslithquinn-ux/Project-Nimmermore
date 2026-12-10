@@ -39,7 +39,6 @@
     "darkpulse": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
     "dragonpulse": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
     "originpulse": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
-    "armorcanon": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
     "tachyoncutter": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
     "electroshot": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
     "powergem": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
@@ -59,7 +58,19 @@
     "right_shoulder": "q.bedrock_stateful('astral_jirachi', 'right_shoulder')",
     "left_shoulder": "q.bedrock_stateful('astral_jirachi', 'left_shoulder')",
     "signature": "q.bedrock_stateful('astral_jirachi', 'signature')",
-    "astralrupture": "q.bedrock_primary('astral_jirachi', 'astral_rupture', q.curve('symmetrical_wide'))"
+    "astralrupture": "q.bedrock_primary('astral_jirachi', 'astral_rupture', q.curve('symmetrical_wide'))",
+    "bubblebeam": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
+    "confuseray": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
+    "dynamaxcannon": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
+    "ficklebeam": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
+    "fleurcannon": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
+    "glitzyglow": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
+    "hydrocannon": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
+    "moongeistbeam": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
+    "roaroftime": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
+    "simplebeam": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
+    "twinbeam": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
+    "armorcannon": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))"
   },
   "poses": {
     "battle-standing": {

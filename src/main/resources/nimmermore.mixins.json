@@ -18,6 +18,7 @@
     "PCTypeIconsMixin",
     "TradeTypeIconsMixin",
     "DexInfoTypeIconsMixin",
-    "DexLearnsetTypeIconsMixin"
+    "DexLearnsetTypeIconsMixin",
+    "ModelCubeFaceUvMixin"
   ]
 }

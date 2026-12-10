@@ -1,0 +1,65 @@
+{
+  "timeline": [
+    {
+      "holds": [
+        "effects"
+      ],
+      "type": "add_holds"
+    },
+    {
+      "animation": [
+        "bubblebeam",
+        "water",
+        "spray",
+        "special"
+      ],
+      "delay": 1.25,
+      "type": "animation"
+    },
+    {
+      "keyframes": [
+        {
+          "effect": "cobblemon:bubblebeam_actor",
+          "locators": [
+            "third_eye",
+            "special",
+            "target"
+          ],
+          "targetLocators": [
+            "target"
+          ],
+          "type": "entity_particles"
+        },
+        {
+          "entityCondition": "q.entity.is_user == true",
+          "expressions": [
+            "q.sound('move.bubblebeam.actor');"
+          ],
+          "type": "entity_molang"
+        }
+      ],
+      "type": "sequence"
+    },
+    {
+      "pause": 0.575,
+      "type": "pause"
+    },
+    {
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "expressions": [
+        "q.sound('move.bubblebeam.target');"
+      ],
+      "type": "entity_molang"
+    },
+    {
+      "holds": [
+        "effects"
+      ],
+      "type": "remove_holds"
+    },
+    {
+      "pause": 1.9,
+      "type": "pause"
+    }
+  ]
+}
