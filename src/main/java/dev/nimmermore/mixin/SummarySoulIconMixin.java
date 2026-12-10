@@ -18,11 +18,9 @@ public abstract class SummarySoulIconMixin {
     @Redirect(method = "render", at = @At(value = "INVOKE",
         target = "Lcom/cobblemon/mod/common/client/gui/TypeIcon;render(Lnet/minecraft/client/gui/GuiGraphics;)V"), remap = false)
     private void nimmermore$renderSoulTypes(TypeIcon original, GuiGraphics graphics) {
-        boolean soul = false;
-        for (ElementalType type : selectedPokemon.getTypes()) {
-            if ("soul".equalsIgnoreCase(type.getName())) { soul = true; break; }
-        }
-        if (!soul) {
+        java.util.List<ElementalType> types = new java.util.ArrayList<>();
+        for (ElementalType type : selectedPokemon.getTypes()) types.add(type);
+        if (types.size() != 3) {
             original.render(graphics);
             return;
         }
@@ -35,8 +33,7 @@ public abstract class SummarySoulIconMixin {
             new TypeIcon(x, y, original.getSecondaryType(), null,
                 true, false, 15f, 7.5f, original.getOpacity()).render(graphics);
         }
-        int soulX = Math.round(x + (dual ? 16f : 8f) - 9f);
-        graphics.blit(ResourceLocation.fromNamespaceAndPath("mega_showdown", "textures/gui/types/soul.png"),
-            soulX, Math.round(y), 18, 18, 0f, 0f, 36, 36, 36, 36);
+        new TypeIcon(x + 16f, y, types.get(2), null,
+            true, false, 15f, 7.5f, original.getOpacity()).render(graphics);
     }
 }
