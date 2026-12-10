@@ -1,0 +1,99 @@
+{
+  "timeline": [
+    {
+      "holds": [
+        "effects"
+      ],
+      "type": "add_holds"
+    },
+    {
+      "animation": [
+        "aurorabeam",
+        "beam",
+        "special"
+      ],
+      "delay": 0.8,
+      "type": "animation"
+    },
+    {
+      "effect": "cobblemon:aurorabeam_charge",
+      "locators": [
+        "third_eye",
+        "special",
+        "target"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "entityCondition": "q.entity.is_user == true",
+      "expressions": [
+        "q.sound('move.aurorabeam.actor_1');"
+      ],
+      "type": "entity_molang"
+    },
+    {
+      "pause": 0.53,
+      "type": "pause"
+    },
+    {
+      "effect": "cobblemon:aurorabeam_actorpilot",
+      "locators": [
+        "third_eye",
+        "special",
+        "target"
+      ],
+      "targetLocators": [
+        "target"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "entityCondition": "q.entity.is_user == true",
+      "expressions": [
+        "q.sound('move.aurorabeam.actor_2');"
+      ],
+      "type": "entity_molang"
+    },
+    {
+      "pause": 0.1,
+      "type": "pause"
+    },
+    {
+      "effect": "cobblemon:aurorabeam_target",
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "locators": [
+        "target"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "expressions": [
+        "q.sound('move.aurorabeam.target');"
+      ],
+      "type": "entity_molang"
+    },
+    {
+      "pause": 0.5,
+      "type": "pause"
+    },
+    {
+      "effect": "cobblemon:aurorabeam_targetburst",
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "locators": [
+        "target"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "holds": [
+        "effects"
+      ],
+      "type": "remove_holds"
+    },
+    {
+      "pause": 1.7,
+      "type": "pause"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "timeline": [
+    {
+      "holds": [
+        "effects"
+      ],
+      "type": "add_holds"
+    },
+    {
+      "animation": [
+        "thunderbolt",
+        "electric",
+        "special"
+      ],
+      "delay": 0.55,
+      "type": "animation"
+    },
+    {
+      "entityCondition": "q.entity.is_user == true",
+      "expressions": [
+        "q.sound('move.thunderbolt.actor');"
+      ],
+      "type": "entity_molang"
+    },
+    {
+      "effect": "cobblemon:thunderbolt_actorsparks",
+      "locators": [
+        "middle"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "effect": "cobblemon:thunderbolt_actorbolts",
+      "locators": [
+        "middle"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "pause": 0.65,
+      "type": "pause"
+    },
+    {
+      "effect": "cobblemon:thunderbolt_actor",
+      "locators": [
+        "target"
+      ],
+      "targetLocators": [
+        "target"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "pause": 0.12,
+      "type": "pause"
+    },
+    {
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "expressions": [
+        "q.sound('move.thunderbolt.target');"
+      ],
+      "type": "entity_molang"
+    },
+    {
+      "effect": "cobblemon:thunderbolt_target",
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "locators": [
+        "target"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "holds": [
+        "effects"
+      ],
+      "type": "remove_holds"
+    },
+    {
+      "pause": 1.9,
+      "type": "pause"
+    }
+  ]
+}

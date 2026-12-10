@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="nimmermore"
-version="0.2.0-alpha"
+version="0.3.0-alpha"
 displayName="Project: Nimmermore"
 authors="Esmae"
 description='''A custom Cobblemon expansion.'''
@@ -28,3 +28,17 @@ side="BOTH"
 
 [[mixins]]
 config="nimmermore.mixins.json"
+
+[[dependencies.nimmermore]]
+modId="mega_showdown"
+type="required"
+versionRange="[1.4,1.5)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.nimmermore]]
+modId="lost_lore"
+type="required"
+versionRange="[3.2.0,3.3)"
+ordering="AFTER"
+side="BOTH"

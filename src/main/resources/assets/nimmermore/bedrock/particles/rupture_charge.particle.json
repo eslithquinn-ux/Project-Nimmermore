@@ -1,0 +1,65 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "nimmermore:rupture_charge",
+      "basic_render_parameters": {
+        "material": "particles_add",
+        "texture": "textures/particles/astral_jirachi_particles"
+      }
+    },
+    "components": {
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.85
+      },
+      "minecraft:emitter_shape_sphere": {
+        "radius": 0.17,
+        "direction": "outwards"
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          0.065,
+          0.065
+        ],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 16,
+          "texture_height": 16,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            8,
+            8
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": {
+          "gradient": {
+            "0.0": "#ffffffff",
+            "0.3": "#ffe6a3ff",
+            "1.0": "#0057139a"
+          },
+          "interpolant": "v.particle_age/v.particle_lifetime"
+        }
+      },
+      "minecraft:particle_initial_speed": 0.27,
+      "minecraft:particle_initial_spin": {
+        "rotation": "math.random(0,360)",
+        "rotation_rate": "math.random(-300,300)"
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(0.35,0.8)"
+      },
+      "minecraft:particle_motion_dynamic": {
+        "linear_drag_coefficient": 1.4
+      },
+      "minecraft:emitter_rate_steady": {
+        "spawn_rate": 48,
+        "max_particles": 48
+      }
+    }
+  }
+}

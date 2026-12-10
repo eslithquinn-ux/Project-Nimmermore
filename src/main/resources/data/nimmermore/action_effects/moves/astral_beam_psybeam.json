@@ -1,0 +1,78 @@
+{
+  "timeline": [
+    {
+      "holds": [
+        "effects"
+      ],
+      "type": "add_holds"
+    },
+    {
+      "animation": [
+        "psybeam",
+        "beam",
+        "special"
+      ],
+      "delay": 0.8,
+      "type": "animation"
+    },
+    {
+      "effect": "cobblemon:psybeam_charge",
+      "locators": [
+        "third_eye",
+        "special",
+        "target"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "pause": 0.53,
+      "type": "pause"
+    },
+    {
+      "effect": "cobblemon:psybeam_actorpilot",
+      "locators": [
+        "third_eye",
+        "special",
+        "target"
+      ],
+      "targetLocators": [
+        "target"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "pause": 0.1,
+      "type": "pause"
+    },
+    {
+      "effect": "cobblemon:psybeam_target",
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "locators": [
+        "target"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "pause": 0.5,
+      "type": "pause"
+    },
+    {
+      "effect": "cobblemon:psybeam_targetburst",
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "locators": [
+        "target"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "holds": [
+        "effects"
+      ],
+      "type": "remove_holds"
+    },
+    {
+      "pause": 1.7,
+      "type": "pause"
+    }
+  ]
+}

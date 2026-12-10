@@ -1,0 +1,95 @@
+{
+  "timeline": [
+    {
+      "holds": [
+        "effects"
+      ],
+      "type": "add_holds"
+    },
+    {
+      "animation": [
+        "waterpulse",
+        "spray",
+        "special"
+      ],
+      "delay": 0.5,
+      "type": "animation"
+    },
+    {
+      "entityCondition": "q.entity.is_user == true",
+      "expressions": [
+        "q.sound('move.waterpulse.actor');"
+      ],
+      "type": "entity_molang"
+    },
+    {
+      "effect": "cobblemon:waterpulse_actorsuds",
+      "locators": [
+        "root"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "pause": 0.6,
+      "type": "pause"
+    },
+    {
+      "effect": "cobblemon:waterpulse_actor",
+      "locators": [
+        "third_eye",
+        "special",
+        "target"
+      ],
+      "targetLocators": [
+        "target"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "pause": 0.85,
+      "type": "pause"
+    },
+    {
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "expressions": [
+        "q.sound('move.waterpulse.target');"
+      ],
+      "type": "entity_molang"
+    },
+    {
+      "delay": 0.01,
+      "effect": "cobblemon:waterpulse_target",
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "locators": [
+        "target"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "effect": "cobblemon:waterpulse_targetsplash",
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "locators": [
+        "target"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "effect": "cobblemon:waterpulse_actorsuds",
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "locators": [
+        "root"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "holds": [
+        "effects"
+      ],
+      "type": "remove_holds"
+    },
+    {
+      "pause": 1.9,
+      "type": "pause"
+    }
+  ]
+}

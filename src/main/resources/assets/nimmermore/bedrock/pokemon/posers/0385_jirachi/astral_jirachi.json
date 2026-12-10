@@ -54,7 +54,12 @@
     "mistball": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
     "lusterpurge": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
     "psyshock": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
-    "psychicnoise": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))"
+    "psychicnoise": "q.bedrock_primary('astral_jirachi', 'astral_beam', q.curve('symmetrical_wide'))",
+    "blink": "q.bedrock_stateful('astral_jirachi', 'blink')",
+    "right_shoulder": "q.bedrock_stateful('astral_jirachi', 'right_shoulder')",
+    "left_shoulder": "q.bedrock_stateful('astral_jirachi', 'left_shoulder')",
+    "signature": "q.bedrock_stateful('astral_jirachi', 'signature')",
+    "astralrupture": "q.bedrock_primary('astral_jirachi', 'astral_rupture', q.curve('symmetrical_wide'))"
   },
   "poses": {
     "battle-standing": {

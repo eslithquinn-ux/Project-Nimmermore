@@ -1,0 +1,111 @@
+{
+  "timeline": [
+    {
+      "holds": [
+        "effects"
+      ],
+      "type": "add_holds"
+    },
+    {
+      "animation": [
+        "icebeam",
+        "beam",
+        "special"
+      ],
+      "delay": 1.35,
+      "type": "animation"
+    },
+    {
+      "keyframes": [
+        {
+          "effect": "cobblemon:icebeam_actorpilot",
+          "locators": [
+            "third_eye",
+            "special",
+            "target"
+          ],
+          "targetLocators": [
+            "target"
+          ],
+          "type": "entity_particles"
+        },
+        {
+          "entityCondition": "q.entity.is_user == true",
+          "expressions": [
+            "q.sound('move.icebeam.actor');"
+          ],
+          "type": "entity_molang"
+        }
+      ],
+      "type": "sequence"
+    },
+    {
+      "pause": 0.1,
+      "type": "pause"
+    },
+    {
+      "effect": "cobblemon:icebeam_target",
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "locators": [
+        "target"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "effect": "cobblemon:icebeam_targetbuild",
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "locators": [
+        "middle"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "pause": 0.5,
+      "type": "pause"
+    },
+    {
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "expressions": [
+        "q.sound('move.icebeam.target_1');"
+      ],
+      "type": "entity_molang"
+    },
+    {
+      "effect": "cobblemon:icebeam_targetburst",
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "locators": [
+        "target"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "holds": [
+        "effects"
+      ],
+      "type": "remove_holds"
+    },
+    {
+      "pause": 0.25,
+      "type": "pause"
+    },
+    {
+      "effect": "cobblemon:icebeam_targetfrost",
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "locators": [
+        "target"
+      ],
+      "type": "entity_particles"
+    },
+    {
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "expressions": [
+        "q.sound('move.icebeam.target_2');"
+      ],
+      "type": "entity_molang"
+    },
+    {
+      "pause": 1.85,
+      "type": "pause"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "timeline": [
+    {
+      "type": "add_holds",
+      "holds": [
+        "effects"
+      ]
+    },
+    {
+      "type": "animation",
+      "animation": [
+        "steelbeam",
+        "beam",
+        "special"
+      ],
+      "delay": 0.0
+    },
+    {
+      "type": "pause",
+      "pause": 1.25
+    },
+    {
+      "type": "entity_particles",
+      "effect": "'nimmermore:astral_beam_' + q.move.type",
+      "locators": [
+        "third_eye",
+        "special",
+        "target"
+      ],
+      "targetLocators": [
+        "target",
+        "middle"
+      ],
+      "entityCondition": "q.entity.is_user == true"
+    },
+    {
+      "type": "pause",
+      "pause": 0.1
+    },
+    {
+      "type": "entity_particles",
+      "effect": "'cobblemon:impact_' + q.move.type",
+      "locators": [
+        "target",
+        "middle"
+      ],
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false"
+    },
+    {
+      "type": "remove_holds",
+      "holds": [
+        "effects"
+      ]
+    },
+    {
+      "type": "pause",
+      "pause": 1.15
+    }
+  ]
+}

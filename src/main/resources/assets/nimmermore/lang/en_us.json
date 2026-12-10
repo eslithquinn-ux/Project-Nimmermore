@@ -6,5 +6,7 @@
   "cobblemon.type.soul": "Soul",
   "cobblemon.type.glitch": "Glitch",
   "nimmermore.species.dreambondtest.name": "Dreambond Test",
-  "nimmermore.species.dreambond_test.name": "Dreambond Test"
+  "nimmermore.species.dreambond_test.name": "Dreambond Test",
+  "cobblemon.move.astralrupture": "Astral Rupture",
+  "cobblemon.move.astralrupture.desc": "The user fires a beam that fractures reality. This may lower the target's Special Defense."
 }

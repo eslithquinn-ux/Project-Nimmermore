@@ -5,12 +5,19 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "SpeciesTypesMixin",
-    "FormDataTypesMixin"
+    "FormDataTypesMixin",
+    "ActionEffectsMixin",
+    "TechnicalMachinesMixin",
+    "PokemonTeraTypeMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "client": [
-    "SummarySoulIconMixin"
+    "SummaryTypeIconsMixin",
+    "PCTypeIconsMixin",
+    "TradeTypeIconsMixin",
+    "DexInfoTypeIconsMixin",
+    "DexLearnsetTypeIconsMixin"
   ]
 }

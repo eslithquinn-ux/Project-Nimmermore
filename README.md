@@ -4,7 +4,7 @@
 
 An independent Cobblemon expansion by **Esmae**, developed for Nimmerland SMP.
 
-**Version:** 0.2.0-alpha · Active development · Not a stable release
+**Version:** 0.3.0-alpha · Active development · Not a stable release
 
 ## Project vision
 
@@ -26,9 +26,9 @@ An independent Cobblemon expansion by **Esmae**, developed for Nimmerland SMP.
 | Friendship lock and trade reset | Implemented; edge-case testing ongoing |
 | Dreambound ability | Implemented; battle behavior needs further validation |
 | Soul and Glitch type registration and assets | Experimental; Soul recognized in summary |
-| Soul as additional species/form type | In-game summary confirmed Normal/Fairy/Soul |
-| Third summary type icon and test name localization | Experimental build #18 passed; visual testing pending |
-| Astral-only Glitch eligibility | Design documented; enforcement pending |
+| Astral Jirachi and Lucid assets | Regional form, native move timelines and third-eye beams included |
+| Third typing | Form-driven Astral typing and existing Soulbond support |
+| Astral Move Affinity | Native TMs and Cobbreeding egg-move compatibility |
 | Custom Tera mechanics, crowns, shards and Z/Max integration | Planned / incomplete |
 | Universal Alpha eligibility | Planned; native compatibility to be verified |
 
@@ -40,27 +40,31 @@ Dreambond is intended for eligible Nimmermore Pokémon with maximum friendship (
 
 The current test form adds 100 base stat points. Dreambound is intended to provide full-HP survival and protection against status conditions, flinching, forced switching and opposing stat reductions. Complete battle and ability-replacement coverage remains under testing.
 
-## Custom typings
+## Astral Jirachi
 
-| Category | Soul | Glitch |
-| --- | --- | --- |
-| Regular Pokémon | No | No |
-| Astral Beasts | No | Optional elemental slot |
-| Soulbonds | Permanent additional type | No |
+Nimmermore’s mascot is a genderless Mythical regional form with Steel, Fairy and Glitch typing.
+Its base stats are **127 HP / 77 Attack / 117 Defense / 177 Special Attack / 147 Special Defense / 132 Speed**
+for an exclusive **777 BST**. Its abilities are Serene Grace, Magic Guard, and hidden Adaptability.
+It retains standard Jirachi’s learnset, adds **Astral Rupture** at level 100, and yields 3 Special Attack EVs.
 
-Soul is appended to the normal elemental types for Nimmermore species labeled `soulbond`. Glitch is intended to occupy a primary or secondary type slot on selected Astral forms only. Both are designed to be neutral offensively and defensively, with normal STAB. Battle effectiveness, temporary type changes and Tera eligibility still need verification or enforcement.
+Astral Rupture is a 120-power, 100%-accurate Glitch special attack with 5 PP. It targets one adjacent
+opponent and has a 20% chance to lower Special Defense by one stage. Serene Grace doubles that chance.
+Glitch receives STAB and works with Adaptability. Lucid Jirachi uses the standard shiny flag and shares
+the Astral form’s gameplay data.
 
-Example Soulbond species fields:
+## Custom typings and Move Affinity
 
-```json
-{
-  "primaryType": "fairy",
-  "secondaryType": "ghost",
-  "labels": ["soulbond"]
-}
-```
+Add the `astral` aspect to a regional form. Set its primary and optional secondary type in the form data.
+For a third type, add one `astral_third_type_<type>` form label. Use Glitch for Astral forms only.
+Nimmermore species labeled `soulbond` retain their additional Soul type. Soul and Glitch are neutral
+offensively and defensively.
 
-Preserve other existing species labels when adding this classification. The current test species uses Normal/Fairy/Soul on the experimental branch. A proposed 1.4× Soul base-stat multiplier is not implemented.
+Astral forms can learn any registered move matching one of their natural types through Cobblemon’s TM
+system. When a matching move has no TM definition, Nimmermore adds a native TM Machine recipe using
+eight amethyst shards and three glowstone dust. Existing recipes take priority. Cobbreeding can pass down
+matching moves under its existing pairing and inheritance rules. Jirachi is in the Undiscovered egg group.
+Temporary combat types and Terastallization do not change affinity. Individual moves still follow
+Showdown’s conditions for their effects or availability in battle.
 
 ## Compatibility
 
@@ -70,10 +74,11 @@ Preserve other existing species labels when adding this classification. The curr
 | NeoForge | 21.1.265 |
 | Java | 21 |
 | Cobblemon | 1.8.4 |
-| Mega Showdown | 1.4 (integration target) |
-| Lost Lore | 3.2.0 (experimental type bridge; verify runtime registration) |
+| Mega Showdown | Required, 1.4 |
+| Lost Lore | Required, 3.2.0 |
+| Cobbreeding | Optional, 2.4.1 |
 
-Cobblemon is a required dependency. Additional integrations are experimental; use the matching Nimmerland test environment.
+Install the JAR on both client and server alongside Cobblemon, Kotlin for Forge, Mega Showdown, Lost Lore, Architectury API, and Accessories with its required dependencies.
 
 ## Build and installation
 
@@ -82,16 +87,18 @@ Cobblemon is a required dependency. Additional integrations are experimental; us
 3. Download the `nimmermore-alpha` artifact and extract the JAR.
 4. Replace the previous Nimmermore JAR in a local test instance. Do not install experimental builds on the live SMP without testing.
 
-Latest verified experimental compilation: [Build #18](https://github.com/eslithquinn-ux/Project-Nimmermore/actions/runs/48616515036).
+Install matching Nimmermore versions on both ends so the client can decode Astral form typing.
 
 ## Development testing
 
 ```mcfunction
 /pokegive @s nimmermore:dreambond_test friendship=255
 /dreambond 1
+/pokegive @s jirachi astral level=100
+/pokegive @s jirachi astral shiny level=100
 ```
 
-The second command toggles the eligible Pokémon in party slot 1 when conditions allow. Test summary icons, awakening, reversion, battles, fainting, PC storage, trading and shiny preservation. Custom Tera commands and Alpha properties remain experimental.
+The Dreambond command toggles the eligible Pokémon in party slot 1 when conditions allow. Test summary icons, awakening, reversion, battles, fainting, PC storage, trading and shiny preservation. Custom Tera commands and Alpha properties remain experimental.
 
 ## Roadmap
 
@@ -105,7 +112,7 @@ The second command toggles the eligible Pokémon in party slot 1 when conditions
 
 ## Development workflow
 
-`main` is protected and requires pull requests and successful build checks. Experimental work is developed on separate branches, including `soul-glitch-alpha`. All branches are protected against deletion and force pushes.
+Builds for pushes to `main` appear in GitHub Actions. The workflow compiles the mod and validates the packaged Astral Jirachi resources.
 
 ## Credits
 
