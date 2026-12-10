@@ -49,7 +49,10 @@
         "special_defence": 85,
         "speed": 75
       },
-      "battleOnly": false
+      "battleOnly": false,
+      "abilities": [
+        "dreambound"
+      ]
     }
   ],
   "height": 3,
