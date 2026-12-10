@@ -20,6 +20,8 @@
     "TradeTypeIconsMixin",
     "DexInfoTypeIconsMixin",
     "DexLearnsetTypeIconsMixin",
-    "ModelCubeFaceUvMixin"
+    "ModelCubeFaceUvMixin",
+    "BattleInspectorTypesMixin",
+    "MoveInspectorStabMixin"
   ]
 }
