@@ -11,6 +11,8 @@ from zipfile import ZipFile
 with ZipFile(sys.argv[1]) as jar:
     files = set(jar.namelist())
     for path in files:
+        if path.startswith("assets/"):
+            assert path == path.lower(), f"Uppercase asset path: {path}"
         if path.endswith(".json"):
             json.loads(jar.read(path))
         elif path.endswith(".png"):
@@ -43,6 +45,9 @@ with ZipFile(sys.argv[1]) as jar:
         model = variation["model"].split(":", 1)[1]
         geometry, = load(f"{bedrock}/models/0385_jirachi/{model}.json")["minecraft:geometry"]
         bones = {bone["name"]: bone for bone in geometry["bones"]}
+        assert geometry["description"]["identifier"].islower()
+        assert all(name == name.lower() for name in bones)
+        assert all(name == name.lower() for bone in bones.values() for name in bone.get("locators", {}))
         assert all(bone.get("parent") in bones or "parent" not in bone for bone in bones.values())
         assert any("third_eye" in bone.get("locators", {}) for bone in bones.values())
         atlas = geometry["description"]["texture_width"], geometry["description"]["texture_height"]
@@ -56,12 +61,14 @@ with ZipFile(sys.argv[1]) as jar:
         assert any(isinstance(cube["uv"], dict) for bone in bones.values() for cube in bone.get("cubes", []))
         poser = load(f"{bedrock}/posers/0385_jirachi/{name}.json")
         animations = load(f"{bedrock}/animations/0385_jirachi/{name}.animation.json")["animations"]
+        assert all(key == key.lower() for key in animations)
         for clip in animations.values():
             assert clip["bones"].keys() <= bones.keys()
         animation_references = list(poser["animations"].values())
         for pose in poser["poses"].values():
             animation_references.extend(pose["animations"])
         for group, clip in re.findall(r"bedrock\w*\('([^']+)', '([^']+)'", "\n".join(animation_references)):
+            assert group == group.lower() and clip == clip.lower()
             if group == "jirachi":
                 assert clip in {"ground_idle", "battle_idle", "ground_walk", "sleep", "left_shoulder", "right_shoulder", "blink"}
             else:
