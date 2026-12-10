@@ -3,13 +3,13 @@
   "portraitScale": 2.2,
   "portraitTranslation": [
     0,
-    -0.65,
+    -0.2,
     0
   ],
-  "profileScale": 0.9,
+  "profileScale": 1,
   "profileTranslation": [
     0,
-    0.1,
+    0.5,
     0
   ],
   "animations": {
@@ -83,8 +83,11 @@
       "isBattle": true,
       "animations": [
         "q.look('head')",
-        "q.bedrock('astral_jirachi_lucid', 'battle_idle')",
+        "q.bedrock('jirachi', 'battle_idle')",
         "q.bedrock('astral_jirachi_lucid', 'astral_glitch_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('jirachi', 'blink')"
       ]
     },
     "standing": {
@@ -99,8 +102,11 @@
       "isBattle": false,
       "animations": [
         "q.look('head')",
-        "q.bedrock('astral_jirachi_lucid', 'ground_idle')",
+        "q.bedrock('jirachi', 'ground_idle')",
         "q.bedrock('astral_jirachi_lucid', 'astral_glitch_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('jirachi', 'blink')"
       ]
     },
     "walking": {
@@ -108,8 +114,12 @@
         "WALK"
       ],
       "animations": [
-        "q.bedrock('astral_jirachi_lucid', 'ground_walk')",
+        "q.look('head')",
+        "q.bedrock('jirachi', 'ground_walk')",
         "q.bedrock('astral_jirachi_lucid', 'astral_glitch_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('jirachi', 'blink')"
       ]
     },
     "sleeping": {
@@ -117,8 +127,36 @@
         "SLEEP"
       ],
       "animations": [
-        "q.bedrock('astral_jirachi_lucid', 'sleep')",
+        "q.bedrock('jirachi', 'sleep')",
         "q.bedrock('astral_jirachi_lucid', 'astral_glitch_idle')"
+      ]
+    },
+    "leftshoulder": {
+      "poseTypes": [
+        "SHOULDER_LEFT"
+      ],
+      "transformTicks": 10,
+      "animations": [
+        "q.bedrock('jirachi', 'left_shoulder')",
+        "q.look('head')",
+        "q.bedrock('astral_jirachi_lucid', 'astral_glitch_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('jirachi', 'blink')"
+      ]
+    },
+    "rightshoulder": {
+      "poseTypes": [
+        "SHOULDER_RIGHT"
+      ],
+      "transformTicks": 10,
+      "animations": [
+        "q.bedrock('jirachi', 'right_shoulder')",
+        "q.look('head')",
+        "q.bedrock('astral_jirachi_lucid', 'astral_glitch_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('jirachi', 'blink')"
       ]
     }
   }

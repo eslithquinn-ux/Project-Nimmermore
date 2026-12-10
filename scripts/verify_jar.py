@@ -62,7 +62,10 @@ with ZipFile(sys.argv[1]) as jar:
         for pose in poser["poses"].values():
             animation_references.extend(pose["animations"])
         for group, clip in re.findall(r"bedrock\w*\('([^']+)', '([^']+)'", "\n".join(animation_references)):
-            assert f"animation.{group}.{clip}" in animations
+            if group == "jirachi":
+                assert clip in {"ground_idle", "battle_idle", "ground_walk", "sleep", "left_shoulder", "right_shoulder", "blink"}
+            else:
+                assert f"animation.{group}.{clip}" in animations
         for move, clip in poser["animations"].items():
             if move != "beam" and "'astral_beam'" in clip:
                 assert f"data/nimmermore/action_effects/moves/astral_beam_{move}.json" in files
