@@ -17,6 +17,6 @@ public abstract class SummaryTypeIconsMixin {
     @Redirect(method = "render", at = @At(value = "INVOKE",
         target = "Lcom/cobblemon/mod/common/client/gui/TypeIcon;render(Lnet/minecraft/client/gui/GuiGraphics;)V"), remap = false)
     private void nimmermore$renderNaturalTypes(TypeIcon original, GuiGraphics graphics) {
-        NaturalTypeIcons.render(original, graphics, NaturalTypeIcons.thirdType(selectedPokemon.getTypes()));
+        NaturalTypeIcons.render(original, graphics, NaturalTypeIcons.additionalType(selectedPokemon.getTypes()));
     }
 }

@@ -21,18 +21,25 @@ import java.util.List;
 public abstract class FormDataTypesMixin {
     @Unique private String nimmermore$syncedThirdType;
 
+    @Unique private boolean nimmermore$syncedBreedable;
+    @Unique private AstralForms.Affinity nimmermore$affinity;
+
     @Inject(method = "encode", at = @At("TAIL"))
     private void nimmermore$encodeThirdType(RegistryFriendlyByteBuf buffer, CallbackInfo ci) {
         var form = (FormData) (Object) this;
         if (AstralForms.isAstral(form)) {
             buffer.writeUtf(AstralForms.configuredThirdType(form));
+            // Egg groups are also omitted from species and form sync.
+            buffer.writeBoolean(AstralForms.canBreed(form));
         }
     }
 
     @Inject(method = "decode", at = @At("TAIL"))
     private void nimmermore$decodeThirdType(RegistryFriendlyByteBuf buffer, CallbackInfo ci) {
         var form = (FormData) (Object) this;
+        nimmermore$affinity = null;
         nimmermore$syncedThirdType = AstralForms.isAstral(form) ? buffer.readUtf() : null;
+        nimmermore$syncedBreedable = nimmermore$syncedThirdType != null && buffer.readBoolean();
     }
 
     @Inject(method = "getTypes", at = @At("RETURN"), cancellable = true)
@@ -61,7 +68,10 @@ public abstract class FormDataTypesMixin {
     private void nimmermore$applyAffinity(CallbackInfoReturnable<Learnset> cir) {
         var form = (FormData) (Object) this;
         if (AstralForms.isAstral(form)) {
-            cir.setReturnValue(AstralForms.withAffinity(form, cir.getReturnValue()));
+            if (nimmermore$affinity == null) nimmermore$affinity = new AstralForms.Affinity();
+            boolean breedable = nimmermore$syncedThirdType == null
+                ? AstralForms.canBreed(form) : nimmermore$syncedBreedable;
+            cir.setReturnValue(nimmermore$affinity.resolve(form, cir.getReturnValue(), breedable));
         }
     }
 }

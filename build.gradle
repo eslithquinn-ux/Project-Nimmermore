@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.107'
 }
 group = 'dev.nimmermore'
-version = '0.3.0-alpha'
+version = '0.4.2-alpha'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 neoForge {
     version = '21.1.265'
@@ -15,3 +15,31 @@ dependencies {
     compileOnly files('libs/cobblemon.jar')
     compileOnly 'org.jetbrains.kotlin:kotlin-stdlib:2.1.20'
 }
+
+tasks.named('jar') {
+    from(files('LICENSE', 'LICENSING.md')) { into 'META-INF' }
+}
+
+['dreambondRegression': 'DreambondRegression', 'typeRegression': 'TypeRegression'].each { taskName, suite ->
+    def regression = tasks.register(taskName, JavaExec) {
+        group = 'verification'
+        description = "Runs the ${suite} checks without starting Minecraft."
+        dependsOn testClasses
+        classpath = files(sourceSets.main.output, sourceSets.test.output)
+        mainClass = "dev.nimmermore.${suite}"
+        javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    }
+    tasks.named('check') { dependsOn regression }
+}
+
+// Exercise Minecraft's real translatable components without booting a game.
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+def namingRegression = tasks.register('namingRegression', JavaExec) {
+    group = 'verification'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath + sourceSets.main.runtimeClasspath
+    workingDir = layout.buildDirectory.get().asFile
+    mainClass = 'dev.nimmermore.NameRegression'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+}
+tasks.named('check') { dependsOn namingRegression }

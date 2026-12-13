@@ -1,0 +1,8 @@
+{
+  "id": "example_next",
+  "variant": "level_up",
+  "result": "nimmermore:next",
+  "consumeHeldItem": false,
+  "learnableMoves": ["tackle"],
+  "requirements": [{"variant": "level", "minLevel": 16}]
+}

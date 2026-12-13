@@ -17,6 +17,6 @@ public abstract class BattleInspectorTypesMixin {
         target = "Lcom/cobblemon/mod/common/client/gui/TypeIcon;render(Lnet/minecraft/client/gui/GuiGraphics;)V"))
     private void nimmermore$renderTypes(TypeIcon icon, GuiGraphics graphics) {
         NaturalTypeIcons.render(icon, graphics, renderablePokemon == null ? null :
-            NaturalTypeIcons.thirdType(renderablePokemon.getForm().getTypes()));
+            NaturalTypeIcons.additionalType(renderablePokemon.getForm().getTypes()));
     }
 }

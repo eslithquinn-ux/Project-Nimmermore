@@ -4,11 +4,15 @@
 
 An independent Cobblemon expansion by **Esmae**, developed for Nimmerland SMP.
 
-**Version:** 0.3.0-alpha · Active development · Not a stable release
+**Version:** 0.4.2-alpha · Active development · Not a stable release
+
+**Start here** · [Create a Pokémon](docs/CREATOR-GUIDE.md) · [Wild battle fix and rollback](docs/WILD-BATTLES.md) · [Naming and models](docs/NAMING-UPDATE.md) · [Dreambond checklist](DREAMBOND-TEST.md)
+
+This build changes the Cobblemon species and form packets. Install exactly the same build on both sides. Use a disposable world.
 
 ## Project vision
 
-- **Astral Beasts:** exclusive regional forms of existing Pokémon, with custom models, textures, animations and selected new typings.
+- **Astral Beasts:** exclusive regional forms of existing Pokémon, with custom models, textures, compatible original-species animations and selected new typings.
 - **Soulbonds:** original community-created Fakémon with unique identities and legendary-tier ambitions.
 - **Dreambond:** a friendship-driven awakening mechanic.
 - **Soul & Glitch:** custom elemental typings with distinct eligibility rules.
@@ -38,18 +42,16 @@ A successful compilation is not proof of correct runtime behavior. Experimental 
 
 Dreambond is intended for eligible Nimmermore Pokémon with maximum friendship (255). It requires no held item, Mega Stone or Key Stone. The current development species supports manual awakening and reversion using the interaction wheel, automatic awakening on battle entry and reversion on fainting. The Dreambound ability replaces the original ability while awakened and the original ability is restored on reversion.
 
-The current test form adds 100 base stat points. Dreambound is intended to provide full-HP survival and protection against status conditions, flinching, forced switching and opposing stat reductions. Complete battle and ability-replacement coverage remains under testing.
+The test form has 435 base stat points, up from 325 (+110). Dreambound is intended to provide full-HP survival and protection against status conditions, flinching, forced switching and opposing stat reductions. Complete battle and ability-replacement coverage remains under testing.
 
 ## Astral Jirachi
+
+The `astral` aspect now names any regional form automatically. Shiny Astral Pokémon display as Lucid. Player nicknames take priority. Ordinary species and their shinies keep their usual names. See [model and naming details](docs/ASTRAL-JIRACHI-INTEGRATION.md).
 
 Nimmermore’s mascot is a genderless Mythical regional form with Steel, Fairy and Glitch typing.
 Its base stats are **127 HP / 77 Attack / 117 Defense / 177 Special Attack / 147 Special Defense / 132 Speed**
 for an exclusive **777 BST**. Its abilities are Serene Grace, Magic Guard, and hidden Adaptability.
-It retains standard Jirachi’s learnset, adds **Astral Rupture** at level 100, and yields 3 Special Attack EVs.
-
-Astral Rupture is a 120-power, 100%-accurate Glitch special attack with 5 PP. It targets one adjacent
-opponent and has a 20% chance to lower Special Defense by one stage. Serene Grace doubles that chance.
-Glitch receives STAB and works with Adaptability. Lucid Jirachi uses the standard shiny flag and shares
+It retains standard Jirachi’s learnset and yields 3 Special Attack EVs. Lucid Jirachi uses the standard shiny flag and shares
 the Astral form’s gameplay data.
 
 ## Custom typings and Move Affinity

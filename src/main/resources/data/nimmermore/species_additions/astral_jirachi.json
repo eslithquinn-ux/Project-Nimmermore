@@ -199,8 +199,7 @@
         "special:followme",
         "special:happyhour",
         "special:heartstamp",
-        "special:moonblast",
-        "100:astralrupture"
+        "special:moonblast"
       ],
       "pokedex": [
         "cobblemon.species.jirachi-astral.desc"

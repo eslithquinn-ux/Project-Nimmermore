@@ -27,7 +27,7 @@ public abstract class DexLearnsetTypeIconsMixin {
     private void nimmermore$updateThirdType(Species species, FormData form, List<PokedexForm> availableForms,
                                             PokedexForm dexForm, Function1<Boolean, Unit> onFormChange,
                                             CallbackInfo ci) {
-        nimmermore$thirdType = NaturalTypeIcons.thirdType(form.getTypes());
+        nimmermore$thirdType = NaturalTypeIcons.additionalType(form.getTypes());
     }
 
     @Redirect(method = "renderWidget", at = @At(value = "INVOKE",

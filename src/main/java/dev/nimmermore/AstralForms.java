@@ -31,10 +31,42 @@ public final class AstralForms {
             .orElse("");
     }
 
-    public static Learnset withAffinity(FormData form, Learnset original) {
+    private static volatile Object registryVersion = new Object();
+
+    public static void invalidateAffinity() {
+        registryVersion = new Object();
+    }
+
+    public static boolean canBreed(FormData form) {
+        var groups = form.getEggGroups();
+        return !groups.isEmpty() && !groups.contains(EggGroup.UNDISCOVERED) && !groups.contains(EggGroup.DITTO);
+    }
+
+    // Cobblemon writes evolution moves through getMoves(). Keep the same
+    // writable result per form without modifying an inherited base learnset.
+    public static final class Affinity {
+        private Learnset source;
+        private Learnset result;
+        private Object version;
+
+        public synchronized Learnset resolve(FormData form, Learnset original, boolean breedable) {
+            Object current = registryVersion;
+            if (source != original || current != version) {
+                var next = withAffinity(form, original, breedable);
+                if (source == original) next.getEvolutionMoves().addAll(result.getEvolutionMoves());
+                source = original;
+                result = next;
+                version = current;
+            }
+            result.getEvolutionMoves().addAll(original.getEvolutionMoves());
+            return result;
+        }
+    }
+
+    private static Learnset withAffinity(FormData form, Learnset original, boolean canBreed) {
         var types = new LinkedHashSet<ElementalType>();
         form.getTypes().forEach(types::add);
-        List<MoveTemplate> affinity = Moves.INSTANCE.all().stream()
+        List<MoveTemplate> affinity = Moves.all().stream()
             .filter(move -> types.contains(move.getElementalType()))
             .toList();
 
@@ -47,9 +79,6 @@ public final class AstralForms {
         result.getLegacyMoves().addAll(original.getLegacyMoves());
         result.getSpecialMoves().addAll(original.getSpecialMoves());
         appendMoves(result.getTmMoves(), original.getTmMoves(), affinity);
-        var eggGroups = form.getEggGroups();
-        boolean canBreed = !eggGroups.isEmpty()
-            && !eggGroups.contains(EggGroup.UNDISCOVERED) && !eggGroups.contains(EggGroup.DITTO);
         appendMoves(result.getEggMoves(), original.getEggMoves(), canBreed ? affinity : List.of());
         return result;
     }

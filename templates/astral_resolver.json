@@ -1,0 +1,12 @@
+{
+  "variations": [
+    {
+      "aspects": ["astral"],
+      "layers": []
+    },
+    {
+      "aspects": ["astral", "shiny"],
+      "layers": []
+    }
+  ]
+}

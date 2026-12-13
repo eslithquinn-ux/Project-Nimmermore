@@ -1,0 +1,11 @@
+{
+  "enabled": false,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [{
+    "id": "example-1", "pokemon": "nimmermore:example", "type": "pokemon",
+    "presets": ["natural"], "spawnablePositionType": "grounded",
+    "level": "5-10", "weight": 1.0, "bucket": "rare",
+    "condition": {"biomes": ["minecraft:plains"]}
+  }]
+}

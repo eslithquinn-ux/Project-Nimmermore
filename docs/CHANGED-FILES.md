@@ -1,0 +1,55 @@
+# Files changed since cd37624
+
+51 files. Generated builds and dependencies are excluded.
+
+- Modified `.github/workflows/build.yml`
+- Modified `.gitignore`
+- Modified `CHANGELOG.md`
+- Modified `DREAMBOND-TEST.md`
+- Modified `DREAMBOND-UPDATE.md`
+- Modified `README.md`
+- Modified `SOULBOND-TYPES.md`
+- Modified `build.gradle`
+- Modified `scripts/verify_jar.py`
+- Modified `src/main/java/dev/nimmermore/AstralForms.java`
+- Modified `src/main/java/dev/nimmermore/Dreambond.java`
+- Modified `src/main/java/dev/nimmermore/DreambondClient.java`
+- Modified `src/main/java/dev/nimmermore/client/NaturalTypeIcons.java`
+- Modified `src/main/java/dev/nimmermore/mixin/BattleInspectorTypesMixin.java`
+- Modified `src/main/java/dev/nimmermore/mixin/DexInfoTypeIconsMixin.java`
+- Modified `src/main/java/dev/nimmermore/mixin/DexLearnsetTypeIconsMixin.java`
+- Modified `src/main/java/dev/nimmermore/mixin/FormDataTypesMixin.java`
+- Modified `src/main/java/dev/nimmermore/mixin/MoveInspectorStabMixin.java`
+- Modified `src/main/java/dev/nimmermore/mixin/PCTypeIconsMixin.java`
+- Modified `src/main/java/dev/nimmermore/mixin/SpeciesTypesMixin.java`
+- Modified `src/main/java/dev/nimmermore/mixin/SummaryTypeIconsMixin.java`
+- Modified `src/main/java/dev/nimmermore/mixin/TradeTypeIconsMixin.java`
+- Modified `src/main/resources/META-INF/neoforge.mods.toml`
+- Modified `src/main/resources/assets/nimmermore/lang/en_us.json`
+- Modified `src/main/resources/data/nimmermore/species/dreambond_test.json`
+- Modified `src/main/resources/nimmermore.mixins.json`
+- Added `docs/CHANGED-FILES.md`
+- Added `docs/CREATOR-GUIDE.md`
+- Added `docs/STABILIZATION.md`
+- Added `scripts/assets.py`
+- Added `scripts/create.py`
+- Added `scripts/dependencies.py`
+- Added `scripts/run_showdown.py`
+- Added `scripts/test_assets.py`
+- Added `scripts/test_showdown.cjs`
+- Added `scripts/test_species.py`
+- Added `scripts/validate.py`
+- Added `src/main/java/dev/nimmermore/DreambondRules.java`
+- Added `src/main/java/dev/nimmermore/TypeMatchups.java`
+- Added `src/main/java/dev/nimmermore/mixin/DreambondBattleMixin.java`
+- Added `src/main/java/dev/nimmermore/mixin/MovesMixin.java`
+- Added `src/main/java/dev/nimmermore/mixin/ShowdownMovesetMixin.java`
+- Added `src/main/resources/assets/cobblemon/textures/particle/astral_jirachi_particles.png`
+- Added `src/main/resources/assets/cobblemon/textures/particle/astral_jirachi_shiny_particles.png`
+- Added `src/main/resources/assets/nimmermore/bedrock/pokemon/resolvers/0385_jirachi/jirachi_substitute_fallback.json`
+- Added `src/test/java/dev/nimmermore/DreambondRegression.java`
+- Added `src/test/java/dev/nimmermore/TypeRegression.java`
+- Added `templates/level_evolution.json`
+- Added `templates/poser.json`
+- Added `templates/spawn.json`
+- Added `templates/species.json`

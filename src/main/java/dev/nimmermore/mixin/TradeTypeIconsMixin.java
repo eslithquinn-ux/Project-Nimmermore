@@ -16,6 +16,6 @@ public abstract class TradeTypeIconsMixin {
         target = "Lcom/cobblemon/mod/common/client/gui/TypeIcon;render(Lnet/minecraft/client/gui/GuiGraphics;)V"))
     private void nimmermore$renderNaturalTypes(TypeIcon original, GuiGraphics graphics,
                                                @Local(argsOnly = true) Pokemon pokemon) {
-        NaturalTypeIcons.render(original, graphics, NaturalTypeIcons.thirdType(pokemon.getTypes()));
+        NaturalTypeIcons.render(original, graphics, NaturalTypeIcons.additionalType(pokemon.getTypes()));
     }
 }

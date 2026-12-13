@@ -5,11 +5,18 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "SpeciesTypesMixin",
+    "MovesMixin",
+    "ShowdownMovesetMixin",
+    "DreambondBattleMixin",
+    "WildBattleTargetMixin",
     "FormDataTypesMixin",
     "ActionEffectsMixin",
     "TechnicalMachinesMixin",
     "PokemonTeraTypeMixin",
-    "AstralRuptureTypeMixin"
+    "PokemonDisplayNameMixin",
+    "EntityTypeNameMixin",
+    "PokemonItemNameMixin",
+    "BattleActorNameMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -23,6 +30,8 @@
     "ModelCubeFaceUvMixin",
     "BattleInspectorTypesMixin",
     "MoveInspectorStabMixin",
-    "BattleExtrasTooltipMixin"
+    "BattleExtrasTooltipMixin",
+    "NicknameEntryMixin",
+    "PartySlotNameMixin"
   ]
 }
