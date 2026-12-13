@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.4-alpha · local test build
+
+- Fixed missing halos, tags and incorrect textures on models with per-face UVs when Sodium is enabled. The fix is client-side and requires no configuration override. Added [renderer checks](docs/SODIUM.md).
+
 ## 0.4.3-alpha · local test build
 
 - Restored the shared Jirachi glitch and halo movement from both supplied models. Astral and Lucid each use their own portal and enchantment colors. Added [export and overlap checks](docs/ASTRAL-JIRACHI-INTEGRATION.md).

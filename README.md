@@ -4,7 +4,7 @@
 
 An independent Cobblemon expansion by **Esmae**, developed for Nimmerland SMP.
 
-**Version:** 0.4.3-alpha · Active development · Not a stable release
+**Version:** 0.4.4-alpha · Active development · Not a stable release
 
 **Start here** · [Jirachi effects](docs/ASTRAL-JIRACHI-INTEGRATION.md) · [Create a Pokémon](docs/CREATOR-GUIDE.md) · [Wild battle fix and rollback](docs/WILD-BATTLES.md) · [Naming and models](docs/NAMING-UPDATE.md) · [Dreambond checklist](DREAMBOND-TEST.md)
 
@@ -69,6 +69,8 @@ Temporary combat types and Terastallization do not change affinity. Individual m
 Showdown’s conditions for their effects or availability in battle.
 
 ## Compatibility
+
+**Sodium is optional.** Version 0.4.4-alpha handles Nimmermore’s per-face textures with Sodium’s defaults. If you added `mixin.features.render.entity=false` solely for the earlier Jirachi workaround, you can remove that line and restart Minecraft to restore Sodium’s entity optimizations. Keep any unrelated settings. See [the rendering notes and checks](docs/SODIUM.md).
 
 | Component | Development target |
 | --- | --- |

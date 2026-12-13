@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.107'
 }
 group = 'dev.nimmermore'
-version = '0.4.3-alpha'
+version = '0.4.4-alpha'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 neoForge {
     version = '21.1.265'
@@ -32,14 +32,16 @@ tasks.named('jar') {
     tasks.named('check') { dependsOn regression }
 }
 
-// Exercise Minecraft's real translatable components without booting a game.
+// These suites use real Minecraft classes without booting the game.
 sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
-def namingRegression = tasks.register('namingRegression', JavaExec) {
-    group = 'verification'
-    dependsOn testClasses
-    classpath = sourceSets.test.runtimeClasspath + sourceSets.main.runtimeClasspath
-    workingDir = layout.buildDirectory.get().asFile
-    mainClass = 'dev.nimmermore.NameRegression'
-    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+['namingRegression': 'NameRegression', 'faceUvRegression': 'FaceUvRegression'].each { taskName, suite ->
+    def regression = tasks.register(taskName, JavaExec) {
+        group = 'verification'
+        dependsOn testClasses
+        classpath = sourceSets.test.runtimeClasspath + sourceSets.main.runtimeClasspath
+        workingDir = layout.buildDirectory.get().asFile
+        mainClass = "dev.nimmermore.${suite}"
+        javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    }
+    tasks.named('check') { dependsOn regression }
 }
-tasks.named('check') { dependsOn namingRegression }

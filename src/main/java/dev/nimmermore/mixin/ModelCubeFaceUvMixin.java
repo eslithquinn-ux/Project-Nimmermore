@@ -1,8 +1,12 @@
 package dev.nimmermore.mixin;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.nimmermore.client.FaceUvModels;
+import dev.nimmermore.client.FaceUvRenderer;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.core.Direction;
+import net.neoforged.fml.ModList;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
@@ -18,6 +22,8 @@ import java.util.Set;
 @Mixin(ModelPart.Cube.class)
 public abstract class ModelCubeFaceUvMixin {
     @Shadow @Final @Mutable private ModelPart.Polygon[] polygons;
+
+    @Unique private boolean nimmermore$renderMappedFaces;
 
     // ModelPart creates polygons in this order, independent of the order of the direction set.
     @Unique private static final Direction[] nimmermore$polygonOrder = {
@@ -65,5 +71,17 @@ public abstract class ModelCubeFaceUvMixin {
             textured.add(polygon);
         }
         polygons = textured.toArray(ModelPart.Polygon[]::new);
+        // Decide once at bake time, only for a successfully remapped cube.
+        nimmermore$renderMappedFaces = ModList.get().isLoaded("sodium");
+    }
+
+    // Sodium caches the constructor's box UVs, which are temporary lookup
+    // markers for these cubes. Submit the mapped faces before that fast path.
+    @Inject(method = "compile", at = @At("HEAD"), cancellable = true)
+    private void nimmermore$compileMappedFaces(PoseStack.Pose pose, VertexConsumer consumer,
+                                               int light, int overlay, int color, CallbackInfo ci) {
+        if (!nimmermore$renderMappedFaces) return;
+        FaceUvRenderer.draw(polygons, pose, consumer, light, overlay, color);
+        ci.cancel();
     }
 }
