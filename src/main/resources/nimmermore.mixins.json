@@ -4,6 +4,7 @@
   "package": "dev.nimmermore.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BattleRegistryMixin",
     "SpeciesTypesMixin",
     "FormDataTypesMixin",
     "ActionEffectsMixin",
