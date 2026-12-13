@@ -15,3 +15,13 @@ dependencies {
     compileOnly files('libs/cobblemon.jar')
     compileOnly 'org.jetbrains.kotlin:kotlin-stdlib:2.1.20'
 }
+
+def dreambondRegression = tasks.register('dreambondRegression', JavaExec) {
+    group = 'verification'
+    description = 'Checks Dreambond lead selection and awakening rules without starting Minecraft.'
+    dependsOn testClasses
+    classpath = files(sourceSets.main.output, sourceSets.test.output)
+    mainClass = 'dev.nimmermore.DreambondRegression'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+}
+tasks.named('check') { dependsOn dreambondRegression }
