@@ -4,9 +4,9 @@
 
 An independent Cobblemon expansion by **Esmae**, developed for Nimmerland SMP.
 
-**Version:** 0.4.2-alpha · Active development · Not a stable release
+**Version:** 0.4.3-alpha · Active development · Not a stable release
 
-**Start here** · [Create a Pokémon](docs/CREATOR-GUIDE.md) · [Wild battle fix and rollback](docs/WILD-BATTLES.md) · [Naming and models](docs/NAMING-UPDATE.md) · [Dreambond checklist](DREAMBOND-TEST.md)
+**Start here** · [Jirachi effects](docs/ASTRAL-JIRACHI-INTEGRATION.md) · [Create a Pokémon](docs/CREATOR-GUIDE.md) · [Wild battle fix and rollback](docs/WILD-BATTLES.md) · [Naming and models](docs/NAMING-UPDATE.md) · [Dreambond checklist](DREAMBOND-TEST.md)
 
 This build changes the Cobblemon species and form packets. Install exactly the same build on both sides. Use a disposable world.
 

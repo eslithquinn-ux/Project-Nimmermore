@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.3-alpha · local test build
+
+- Restored the shared Jirachi glitch and halo movement from both supplied models. Astral and Lucid each use their own portal and enchantment colors. Added [export and overlap checks](docs/ASTRAL-JIRACHI-INTEGRATION.md).
+
 ## 0.4.2-alpha · local test build
 
 - Fixed a wild battle stall before turn 1 when a challenge arrives before the opponent’s first world tick. The battle now uses the existing live Pokémon entity. See [reproduction, test results and rollback](docs/WILD-BATTLES.md).

@@ -22,7 +22,7 @@
         "astral",
         "shiny"
       ],
-      "poser": "nimmermore:astral_jirachi",
+      "poser": "nimmermore:astral_jirachi_lucid",
       "model": "nimmermore:astral_jirachi_lucid.nimmergeo",
       "texture": "nimmermore:textures/pokemon/0385_jirachi/astral_jirachi_lucid_base.png",
       "layers": [

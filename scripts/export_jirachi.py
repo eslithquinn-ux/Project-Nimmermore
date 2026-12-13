@@ -1,7 +1,7 @@
-"""Check both Blockbench 5 Jirachi sources, or re-export their geometry with --write.
+"""Check both Blockbench 5 Jirachi sources, or re-export geometry and ambient effects with --write.
 
 The runtime atlases already contain the supplied artwork. Verify every pixel before
-writing geometry. Never overwrite textures, source models or animation clips.
+writing geometry. Never overwrite textures, source models or standard action clips.
 """
 import argparse
 import base64
@@ -182,10 +182,83 @@ def geometry(model):
             "minecraft:geometry": [{"description": description, "bones": list(bones.values())}]}
 
 
-def verify_motion(model):
+GROUP = "animation.astral_jirachi."
+OVERLAY = GROUP + "astral_glitch_idle"
+ANIMATIONS = ASSETS / "bedrock/pokemon/animations/0385_jirachi/astral_jirachi.animation.json"
+
+
+def decorative(name):
+    return "glitch" in name or name.startswith(("ancient_", "halo_", "astral_halo"))
+
+
+def cubic(u, a, b, c, d):
+    return round((1-u)**3*a + 3*(1-u)**2*u*b + 3*(1-u)*u*u*c + u**3*d, 6)
+
+
+def motion_channel(frames):
+    """Preserve hard jumps and sample Blockbench's cubic ear and ribbon curves."""
+    timeline = {}
+    previous = None
+    for frame in sorted(frames, key=lambda x: x["time"]):
+        time = frame["time"]
+        point, = frame["data_points"]
+        flip = {"position": "x", "rotation": "xy", "scale": ""}[frame["channel"]]
+        sign = [-1 if axis in flip else 1 for axis in "xyz"]
+        value = [float(point[axis]) * s for axis, s in zip("xyz", sign)]
+        if str(time) in timeline or frame["interpolation"] not in ("step", "linear", "bezier"):
+            raise ValueError(f"Unsupported or duplicate decorative key at {time}")
+        key = value
+        if previous is not None:
+            start, left = previous
+            if start["interpolation"] == "step" and left != value:
+                key = {"pre": left, "post": value}
+            if start["interpolation"] == "bezier":
+                # These files use synchronized time handles across all three axes.
+                right_dt, = set(start["bezier_right_time"])
+                left_dt, = set(frame["bezier_left_time"])
+                for u in (0.25, 0.5, 0.75):
+                    t = cubic(u, start["time"], start["time"] + right_dt, time + left_dt, time)
+                    timeline[str(t)] = [
+                        cubic(u, a, a + s * r, b + s * l, b)
+                        for a, b, s, r, l in zip(left, value, sign, start["bezier_right_value"],
+                                                  frame["bezier_left_value"])]
+        timeline[str(time)] = key
+        previous = frame, value
+    return timeline
+
+
+def decoration(model):
+    source, = [a for a in model["animations"] if a["name"].endswith(".astral_glitch_idle")]
+    if source["length"] != 4 or source["loop"] != "loop":
+        raise ValueError("Expected the four-second decorative loop")
+    bones = {}
+    groups = {g["uuid"]: g["name"] for g in model["groups"]}
+    for uid, track in source["animators"].items():
+        if uid == "effects" or not track.get("keyframes"):
+            continue
+        name = groups[uid]
+        if not decorative(name) or name != track["name"] or name in bones:
+            raise ValueError(f"Unexpected decorative bone {name}")
+        frames = track["keyframes"]
+        bones[name] = {ch: motion_channel([f for f in frames if f["channel"] == ch])
+                       for ch in sorted({f["channel"] for f in frames})}
+    if len(bones) != 22:
+        raise ValueError("Incomplete Jirachi decorative rig")
+    effects = []
+    for frame in source["animators"]["effects"]["keyframes"]:
+        point, = frame["data_points"]
+        if frame["time"] != 0 or not point["bind_to_actor"]:
+            raise ValueError("Expected attached particles triggered on pose entry")
+        identifier = Path(point["file"]).name.removesuffix(".particle.json")
+        effects.append({"effect": "nimmermore:" + identifier, "locator": point["locator"]})
+    if sorted(effect["locator"] for effect in effects) != ["astral_enchant", "astral_portal"]:
+        raise ValueError("Expected one enchant and one portal trigger")
+    return {"loop": True, "animation_length": 4, "bones": bones}, {
+        "loop": True, "particle_effects": {"0.0": effects}}
+
+
+def verify_motion(model, clips):
     """Compare every retained key with the shared runtime clip in Bedrock coordinates."""
-    path = ASSETS / "bedrock/pokemon/animations/0385_jirachi/astral_jirachi.animation.json"
-    clips = json.loads(path.read_bytes())["animations"]
     source = {a["name"].split(".")[-1]: a for a in model["animations"]}
     groups = {g["uuid"]: g["name"] for g in model["groups"]}
     count = 0
@@ -207,7 +280,7 @@ def verify_motion(model):
                 continue
             name = groups[uid]
             # Both source projects repeat the same decorative overlay in each action.
-            if "glitch" in name or name.startswith(("ancient_", "halo_", "astral_halo")):
+            if decorative(name):
                 continue
             if name != track["name"] or track.get("rotation_global") or track.get("quaternion_interpolation"):
                 raise ValueError(f"{key}: unsupported animator for {name}")
@@ -246,25 +319,37 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("astral", type=Path)
     parser.add_argument("lucid", type=Path)
-    parser.add_argument("--write", action="store_true", help="Replace the two compiled geometry files")
+    parser.add_argument("--write", action="store_true", help="Rebuild geometry and shared ambient effects")
     args = parser.parse_args()
     outputs = {}
-    for name, path in zip(NAMES, (args.astral, args.lucid)):
+    doc = json.loads(ANIMATIONS.read_bytes())
+    clips = doc["animations"]
+    ambient = [GROUP + variant + "_particles" for variant in ("astral", "lucid")]
+    standard = {key: value for key, value in clips.items() if key not in (OVERLAY, *ambient)}
+    shared = None
+    for name, path, trigger in zip(NAMES, (args.astral, args.lucid), ambient):
         model = json.loads(path.read_bytes())
         if model["model_identifier"] != name or model["meta"]["model_format"] != "bedrock":
             parser.error(f"Expected the {name} Bedrock project")
         verify_atlas(model)
-        verify_motion(model)
+        verify_motion(model, standard)
+        overlay, effects = decoration(model)
+        if shared is not None and shared != overlay:
+            parser.error("Astral and Lucid decorative motion differs")
+        shared = overlay
+        clips[trigger] = effects
         result = geometry(model)
         outputs[MODELS / f"{name}.nimmergeo.json"] = result
         print(f"{name}: verified both atlas layers, {len(model['groups'])} bones, "
               f"{sum(e['type'] == 'cube' for e in model['elements'])} cubes")
+    clips[OVERLAY] = shared
+    outputs[ANIMATIONS] = doc
     for path, result in outputs.items():
         if args.write:
             path.write_bytes((json.dumps(result, separators=(",", ":"), allow_nan=False) + "\n").encode())
         if json.loads(path.read_bytes()) != result:
             parser.error(f"{path.name} differs from the source export")
-    print("Both geometry files match the source export.")
+    print("Both models match one shared decorative loop and their own particle triggers.")
 
 
 if __name__ == "__main__":

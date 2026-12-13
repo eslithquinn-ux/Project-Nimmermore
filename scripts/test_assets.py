@@ -9,6 +9,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from assets import validate_assets
+from export_jirachi import motion_channel
 
 
 class AssetChecks(unittest.TestCase):
@@ -71,6 +72,38 @@ class AssetChecks(unittest.TestCase):
 
     def test_lucid_shares_astral_motion(self):
         self.edit(self.resolver, lambda d: d["variations"][1].update(poser="cobblemon:eevee"))
+        self.assertIn("Lucid must share the Astral poser", self.errors())
+
+    def test_lucid_cannot_replace_motion_with_an_effect(self):
+        path = self.pokemon / "posers/0385_jirachi/astral_jirachi_lucid.json"
+        self.edit(path, lambda d: d["poses"]["standing"]["animations"].remove(
+            "q.bedrock('astral_jirachi', 'astral_glitch_idle')"))
+        self.assertIn("Lucid must share the Astral poser", self.errors())
+
+    def test_duplicate_overlay(self):
+        path = self.pokemon / "posers/0385_jirachi/astral_jirachi.json"
+        self.edit(path, lambda d: d["poses"]["walking"]["animations"].append(
+            "q.bedrock('astral_jirachi', 'astral_glitch_idle')"))
+        self.assertIn("duplicate pose animation", self.errors())
+
+    def test_missing_lucid_enchant(self):
+        (self.root / "assets/nimmermore/bedrock/particles/astral_jirachi_shiny_astral_enchant.particle.json").unlink()
+        self.assertIn("missing particle effect nimmermore:astral_jirachi_shiny_astral_enchant", self.errors())
+
+    def test_glitch_switch_is_abrupt(self):
+        def frame(t, width):
+            return {"channel": "scale", "time": t, "interpolation": "step",
+                    "data_points": [{"x": width, "y": 1, "z": 1}]}
+
+        timeline = motion_channel([frame(0, 0.001), frame(0.0833, 1.7)])
+        self.assertEqual(timeline["0.0833"], {"pre": [0.001, 1, 1], "post": [1.7, 1, 1]})
+
+    def test_lucid_cannot_move_a_particle_anchor(self):
+        def move_anchor(doc):
+            clip = doc["animations"]["animation.astral_jirachi.lucid_particles"]
+            clip["particle_effects"]["0.0"][0]["locator"] = "root"
+
+        self.edit(self.clips, move_anchor)
         self.assertIn("Lucid must share the Astral poser", self.errors())
 
     def test_bad_pivot(self):

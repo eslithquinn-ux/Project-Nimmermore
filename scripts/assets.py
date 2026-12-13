@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
 import json
 import math
 import re
@@ -296,6 +297,27 @@ def validate_assets(root: Path, errors: list[str], warnings: list[str],
                 clips.setdefault(ref, clip)
         return clips.get(name)
 
+    def motion_binding(poser):
+        # Variant-specific colors may use different particle-only clips. Every
+        # motion, pose, condition, quirk and locator must still agree.
+        if poser not in posers:
+            return poser
+        doc = deepcopy(posers[poser][1])
+        for pose in doc["poses"].values():
+            calls = pose.get("animations", [])
+            for i, call in enumerate(calls):
+                if not isinstance(call, str) or not call.startswith("q.bedrock(") or not call.endswith(")"):
+                    continue
+                match = BEDROCK.fullmatch(call[2:-1])
+                if match is None:
+                    continue
+                clip = clips.get("animation." + ".".join(match.groups()), {})
+                if set(clip) == {"loop", "particle_effects"} and clip["loop"]:
+                    calls[i] = {time: [item.get("locator") for item in _objects(entries)
+                                       if "effect" in item]
+                                for time, entries in clip["particle_effects"].items()}
+        return doc
+
     checked = set()
 
     def rig(target, path, model, poser):
@@ -339,6 +361,9 @@ def validate_assets(root: Path, errors: list[str], warnings: list[str],
             bones.update(names[-2:] if function == "sine_wing_flap" else names)
         for pose in doc["poses"].values():
             bones.update(part["part"] for part in pose.get("transformedParts", []))
+            calls = [call for call in pose.get("animations", []) if isinstance(call, str)]
+            if len(calls) != len(set(calls)):
+                errors.append(f"{source}: duplicate pose animation")
         locators = set()
         upstream_tracks = set()
         for name in sorted(referenced):
@@ -407,7 +432,7 @@ def validate_assets(root: Path, errors: list[str], warnings: list[str],
                 if {"astral", "shiny"} <= combo:
                     if not row.get("texture") or row["texture"] == merged.get("texture"):
                         errors.append(f"{path}: Lucid must supply its own shiny texture")
-                    if "poser" in row and row["poser"] != merged.get("poser"):
+                    if "poser" in row and motion_binding(row["poser"]) != motion_binding(merged.get("poser")):
                         errors.append(f"{path}: Lucid must share the Astral poser")
                 merged.update(row)
                 for field in ("model", "poser", "texture"):

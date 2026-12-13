@@ -54,18 +54,45 @@ with ZipFile(sys.argv[1]) as jar:
     resolver = load(f"{bedrock}/resolvers/0385_jirachi/1_astral_jirachi.json")
     assert [v["aspects"] for v in resolver["variations"]] == [["astral"], ["astral", "shiny"]]
     name = "astral_jirachi"
-    assert {v["poser"] for v in resolver["variations"]} == {"nimmermore:" + name}
-    poser = load(f"{bedrock}/posers/0385_jirachi/{name}.json")
     animations = load(f"{bedrock}/animations/0385_jirachi/{name}.animation.json")["animations"]
+    prefix = f"animation.{name}."
     standard = {"battle_idle", "ground_idle", "ground_walk", "sleep", "blink", "left_shoulder",
                 "right_shoulder", "cry", "recoil", "faint", "physical", "special", "status", "signature"}
-    assert set(animations) == {f"animation.{name}.{clip}" for clip in standard}
-    references = re.findall(r"bedrock\w*\('([^']+)', '([^']+)'", json.dumps(poser))
-    assert set(references) == {(name, clip) for clip in standard}
-    for pose in poser["poses"].values():
-        assert sum("q.bedrock(" in call for call in pose["animations"]) == 1
+    overlay = "astral_glitch_idle"
+    assert set(animations) == {prefix + clip for clip in standard | {overlay, "astral_particles", "lucid_particles"}}
+    loop = animations[prefix + overlay]
+    assert loop["loop"] and loop["animation_length"] == 4 and len(loop["bones"]) == 22
+    assert {"halo_constellation", "astral_halo", "head_glitch", "body_glitch", "halo_glitch"} <= loop["bones"].keys()
+    assert "particle_effects" not in loop
+    for clip in standard:
+        action = animations[prefix + clip]
+        assert not loop["bones"].keys() & action["bones"].keys(), clip
+        assert "particle_effects" not in action
     rig = None
     for variation in resolver["variations"]:
+        shiny = "shiny" in variation["aspects"]
+        poser_name = name + ("_lucid" if shiny else "")
+        assert variation["poser"] == "nimmermore:" + poser_name
+        poser = load(f"{bedrock}/posers/0385_jirachi/{poser_name}.json")
+        ambient = "lucid_particles" if shiny else "astral_particles"
+        references = re.findall(r"bedrock\w*\('([^']+)', '([^']+)'", json.dumps(poser))
+        assert set(references) == {(name, clip) for clip in standard | {overlay, ambient}}
+        for pose in poser["poses"].values():
+            calls = pose["animations"]
+            assert calls.count(f"q.bedrock('{name}', '{overlay}')") == 1
+            assert calls.count(f"q.bedrock('{name}', '{ambient}')") == 1
+            assert sum("q.bedrock(" in call for call in calls) == 3
+        palette = name + ("_shiny" if shiny else "")
+        anchors = ("astral_enchant", "astral_portal")
+        triggers = [{"effect": f"nimmermore:{palette}_{key}", "locator": key} for key in anchors]
+        assert animations[prefix + ambient] == {"loop": True, "particle_effects": {"0.0": triggers}}
+        for trigger in triggers:
+            effect = trigger["effect"].split(":")[1]
+            data = load(f"{assets}/bedrock/particles/{effect}.particle.json")["particle_effect"]
+            assert data["description"]["identifier"] == trigger["effect"]
+            assert data["components"]["minecraft:emitter_lifetime_expression"] == {"activation_expression": 1}
+            assert "minecraft:emitter_lifetime_looping" not in data["components"]
+            assert data["description"]["basic_render_parameters"]["texture"].endswith(f"/{palette}_particles")
         model = variation["model"].split(":", 1)[1]
         geometry, = load(f"{bedrock}/models/0385_jirachi/{model}.json")["minecraft:geometry"]
         bones = {bone["name"]: bone for bone in geometry["bones"]}
@@ -85,8 +112,9 @@ with ZipFile(sys.argv[1]) as jar:
         assert dimensions(f"{assets}/textures/pokemon/0385_jirachi/{sprite_name}") == (32, 32)
         assert any(isinstance(cube["uv"], dict) for bone in bones.values() for cube in bone.get("cubes", []))
         for clip in animations.values():
-            assert clip["bones"].keys() <= bones.keys()
-            assert "particle_effects" not in clip
+            assert clip.get("bones", {}).keys() <= bones.keys()
+        for locator in anchors:
+            assert sum(locator in bone.get("locators", {}) for bone in bones.values()) == 1
         # Both exports must give each animated bone the same rest transform.
         transforms = {key: (bone.get("parent"), bone["pivot"], bone.get("rotation", [0, 0, 0]))
                       for key, bone in bones.items()}

@@ -35,7 +35,9 @@
       "isBattle": true,
       "animations": [
         "q.look('head')",
-        "q.bedrock('astral_jirachi', 'battle_idle')"
+        "q.bedrock('astral_jirachi', 'battle_idle')",
+        "q.bedrock('astral_jirachi', 'astral_glitch_idle')",
+        "q.bedrock('astral_jirachi', 'astral_particles')"
       ],
       "quirks": [
         "q.bedrock_quirk('astral_jirachi', 'blink')"
@@ -53,7 +55,9 @@
       "isBattle": false,
       "animations": [
         "q.look('head')",
-        "q.bedrock('astral_jirachi', 'ground_idle')"
+        "q.bedrock('astral_jirachi', 'ground_idle')",
+        "q.bedrock('astral_jirachi', 'astral_glitch_idle')",
+        "q.bedrock('astral_jirachi', 'astral_particles')"
       ],
       "quirks": [
         "q.bedrock_quirk('astral_jirachi', 'blink')"
@@ -68,7 +72,9 @@
       ],
       "animations": [
         "q.look('head')",
-        "q.bedrock('astral_jirachi', 'ground_walk')"
+        "q.bedrock('astral_jirachi', 'ground_walk')",
+        "q.bedrock('astral_jirachi', 'astral_glitch_idle')",
+        "q.bedrock('astral_jirachi', 'astral_particles')"
       ],
       "quirks": [
         "q.bedrock_quirk('astral_jirachi', 'blink')"
@@ -79,7 +85,9 @@
         "SLEEP"
       ],
       "animations": [
-        "q.bedrock('astral_jirachi', 'sleep')"
+        "q.bedrock('astral_jirachi', 'sleep')",
+        "q.bedrock('astral_jirachi', 'astral_glitch_idle')",
+        "q.bedrock('astral_jirachi', 'astral_particles')"
       ]
     },
     "leftshoulder": {
@@ -89,7 +97,9 @@
       "transformTicks": 10,
       "animations": [
         "q.bedrock('astral_jirachi', 'left_shoulder')",
-        "q.look('head')"
+        "q.look('head')",
+        "q.bedrock('astral_jirachi', 'astral_glitch_idle')",
+        "q.bedrock('astral_jirachi', 'astral_particles')"
       ],
       "quirks": [
         "q.bedrock_quirk('astral_jirachi', 'blink')"
@@ -102,7 +112,9 @@
       "transformTicks": 10,
       "animations": [
         "q.bedrock('astral_jirachi', 'right_shoulder')",
-        "q.look('head')"
+        "q.look('head')",
+        "q.bedrock('astral_jirachi', 'astral_glitch_idle')",
+        "q.bedrock('astral_jirachi', 'astral_particles')"
       ],
       "quirks": [
         "q.bedrock_quirk('astral_jirachi', 'blink')"

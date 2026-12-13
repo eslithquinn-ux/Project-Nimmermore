@@ -4,7 +4,7 @@ Use lowercase snake_case for editable .bbmodel filenames, model and texture file
 
 ## Animation policy
 
-Use the original species’ animations for an Astral rig when bone names, parent relationships, pivots, rest rotations and required locators are compatible. Lucid shares its Astral counterpart’s poser and animation group. A custom clip for a regional variant is optional future work. Original Nimmermore creatures with custom rigs need their own animation sets. Check each idle, movement and attack in isolation before enabling quirks.
+Use the original species’ animations for an Astral rig when bone names, parent relationships, pivots, rest rotations and required locators are compatible. Lucid shares its Astral counterpart’s animation group and normally its poser. A separate poser may select a different particle palette while keeping all motion and attachment points identical. A custom clip for a regional variant is optional future work. Original Nimmermore creatures with custom rigs need their own animation sets. Check each idle, movement and attack in isolation before enabling quirks.
 
 For the supplied Jirachi sources, extract each ZIP and run the following from the project folder. Substitute your actual file paths. The order is Astral first and Lucid second.
 
@@ -12,6 +12,6 @@ For the supplied Jirachi sources, extract each ZIP and run the following from th
 python3 scripts/export_jirachi.py "astral_jirachi/astral_jirachi.bbmodel" "astral_jirachi_shiny/astral_jirachi_shiny.bbmodel"
 ```
 
-This checks both texture layers, the current motion tracks and the compiled geometry. Add `--write` to refresh the two geometry files after checking your backups. The tool does not overwrite artwork or animations. It stops if the supplied motion or pixels differ from the shared assets.
+This checks both texture layers, the current motion tracks and the compiled geometry. Add `--write` to refresh the two geometry files, the shared decorative loop and both particle bindings after checking your backups. The tool leaves artwork and standard actions intact. It stops if the decorative motion differs between the two uploads or if standard motion or pixels differ from the shared assets.
 
 When reusing another species’ animation, a warning about a bone absent from the upstream rig means the same reference is missing in the original. Inspect that animation in the game. A missing bone introduced by your model is an error. See the [creator guide](CREATOR-GUIDE.md).
