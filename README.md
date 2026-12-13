@@ -19,10 +19,10 @@ An independent Cobblemon expansion by **Esmae**, developed for Nimmerland SMP.
 | Feature | Status |
 | --- | --- |
 | NeoForge mod foundation and automated builds | Compiled and startup tested |
-| Dreambond test species | In-game tested |
-| Manual awakening and reversion via interaction wheel | In-game tested |
+| Dreambond test species | Development fixture using Eevee assets |
+| Manual awakening and reversion via interaction wheel | Multiplayer regression testing required |
 | Custom Dreambond effects and icon | Implemented; visual regression testing ongoing |
-| Automatic battle awakening and fainting reversion | Implemented; regression testing ongoing |
+| Automatic awakening for opening battlers and reversion on fainting | Showdown synchronization needs verification |
 | Friendship lock and trade reset | Implemented; edge-case testing ongoing |
 | Dreambound ability | Implemented; battle behavior needs further validation |
 | Soul and Glitch type registration and assets | Experimental; Soul recognized in summary |
@@ -36,9 +36,11 @@ A successful compilation is not proof of correct runtime behavior. Experimental 
 
 ## Dreambond
 
-Dreambond is intended for eligible Nimmermore Pokémon with maximum friendship (255). It requires no held item, Mega Stone or Key Stone. The current development species supports manual awakening and reversion using the interaction wheel, automatic awakening on battle entry and reversion on fainting. The Dreambound ability replaces the original ability while awakened and the original ability is restored on reversion.
+Only `nimmermore:dreambond_test` can awaken in this build. At 255 friendship, send out a healthy test Pokémon and choose Dreambond on the interaction wheel or use `/dreambond <slot>` (1–6). No held item, Mega Stone or Key Stone is required.
 
-The current test form adds 100 base stat points. Dreambound is intended to provide full-HP survival and protection against status conditions, flinching, forced switching and opposing stat reductions. Complete battle and ability-replacement coverage remains under testing.
+Automatic awakening targets the opening Pokémon in singles and both opening Pokémon in doubles. Bench members and later switch-ins receive no automatic awakening. The awakened form keeps its existing **+110 base stat points** (325 → 435) and uses Dreambound. Manual reversion, fainting and trading should restore the original ability, including its hidden status.
+
+See the [Dreambond rules and limitations](DREAMBOND-UPDATE.md) and [multiplayer test checklist](DREAMBOND-TEST.md). Turn-one battle behavior and persistence still need in-game verification.
 
 ## Astral Jirachi
 
