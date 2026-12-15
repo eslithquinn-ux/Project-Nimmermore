@@ -6,6 +6,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const simDir = path.join(process.argv[2], "sim");
 const { Battle, Dex } = require(simDir);
+const { extractChannelMessages } = require(path.join(simDir, "battle"));
 const { registries } = require(path.join(simDir, "cobblemon/cobblemon")).Cobblemon;
 const entry = path.join(process.argv[2], "index.js");
 // Graal normally exposes these functions as globals. Load only trusted mod JARs.
@@ -114,11 +115,51 @@ assert.equal(target.boosts.atk, 0);
 b.boost({ atk: -1 }, target, target, move);
 assert.equal(target.boosts.atk, -1);
 
+// Damage has separate private and public HP lines. Survival uses one shared ability event.
+function checkSurvivals(duel, count) {
+    const channels = extractChannelMessages(duel.log.join("\n"), [1, 2]);
+    for (const lines of [duel.log, channels[1], channels[2]]) {
+        const events = lines.filter(line => line.includes("[nimmersurvival]") ||
+            line.startsWith("|-ability|") && line.split("|")[3] === "Dreambound");
+        assert.equal(events.length, count);
+        for (const line of events) assert.match(line, /^\|-ability\|p2a: [^|]*\|Dreambound\|\[nimmersurvival\]$/);
+    }
+}
+
+checkSurvivals(b, 0);
 b.makeChoices("move 1", "move 1");
 assert.equal(attacker.moveSlots[0].pp, move.pp - 1);
 assert.equal(target.hp, 1, "Dreambound must survive lethal damage from full HP");
+checkSurvivals(b, 1);
 b.makeChoices("move 1", "move 1");
 assert(target.fainted, "Dreambound must allow subsequent damage to KO");
+checkSurvivals(b, 1);
+
+{
+    const [duel, source, defender] = battle();
+    const hp = defender.maxhp;
+    // Both hits leave 1 HP without activating Dreambound.
+    for (const [amount, effect] of [[hp - 1, move], [hp, dex.moves.get("falseswipe")]]) {
+        duel.damage(amount, defender, source, effect);
+        assert.equal(defender.hp, 1);
+        checkSurvivals(duel, 0);
+        duel.heal(hp, defender, defender, dex.moves.get("recover"));
+    }
+    for (const count of [1, 2]) {
+        assert.equal(defender.hp, hp);
+        duel.damage(hp, defender, source, move);
+        assert.equal(defender.hp, 1);
+        checkSurvivals(duel, count);
+        duel.heal(hp, defender, defender, dex.moves.get("recover"));
+    }
+}
+{
+    const [duel, source, defender] = battle();
+    assert.equal(duel.runEvent("TryHit", defender, source, dex.getActiveMove("fissure")), null);
+    duel.damage(defender.hp, defender, source, "recoil");
+    assert.equal(defender.hp, 0);
+    checkSurvivals(duel, 0);
+}
 console.log("Showdown simulation passed — triple typing, neutral charts, Flash Cannon, STAB, Serene Grace, Adaptability and Dreambound.");
 
 if (draft) {
