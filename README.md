@@ -1,127 +1,132 @@
-# Project: Nimmermore
+<div align="center">
 
-> One World. One Community. Endless Stories.
+# Project Nimmermore
 
-An independent Cobblemon expansion by **Esmae**, developed for Nimmerland SMP.
+**A Cobblemon expansion for Nimmerland SMP**
 
-**Version:** 0.4.4-alpha · Active development · Not a stable release
+*One World. One Community. Endless Stories.*
 
-**Start here** · [Jirachi effects](docs/ASTRAL-JIRACHI-INTEGRATION.md) · [Create a Pokémon](docs/CREATOR-GUIDE.md) · [Wild battle fix and rollback](docs/WILD-BATTLES.md) · [Naming and models](docs/NAMING-UPDATE.md) · [Dreambond checklist](DREAMBOND-TEST.md)
+[![Version](https://img.shields.io/badge/version-0.4.4--alpha-orange)](https://github.com/eslithquinn-ux/Project-Nimmermore/releases)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-62B47A)](https://www.minecraft.net/)
+[![NeoForge](https://img.shields.io/badge/NeoForge-21.1.265-E46B38)](https://neoforged.net/)
+[![Cobblemon](https://img.shields.io/badge/Cobblemon-1.8.4-6481CF)](https://cobblemon.com/)
+[![Build](https://github.com/eslithquinn-ux/Project-Nimmermore/actions/workflows/build.yml/badge.svg)](https://github.com/eslithquinn-ux/Project-Nimmermore/actions/workflows/build.yml)
 
-This build changes the Cobblemon species and form packets. Install exactly the same build on both sides. Back up your world and test on a separate instance before deploying to a live server.
+[**Releases**](https://github.com/eslithquinn-ux/Project-Nimmermore/releases) · [**Installation**](#installation) · [**Documentation**](#documentation) · [**Changelog**](CHANGELOG.md) · [**Report an Issue**](https://github.com/eslithquinn-ux/Project-Nimmermore/issues)
 
-## Currently included Pokémon
+</div>
 
-**Astral Jirachi and Lucid Jirachi are the only playable custom Pokémon forms included in this alpha.** Lucid Jirachi is the shiny version of Astral Jirachi, not a separate species. No other Astral forms or original Soulbond Fakémon are available as finished content yet. The bundled Dreambond test species is a development placeholder, not a released Pokémon.
+---
 
-## Project vision (planned expansion)
+## Overview
 
-- **Astral Beasts:** exclusive regional forms of existing Pokémon, with custom models, textures, compatible original-species animations and selected new typings.
-- **Soulbonds:** original community-created Fakémon with unique identities and legendary-tier ambitions.
-- **Dreambond:** a friendship-driven awakening mechanic.
-- **Soul & Glitch:** custom elemental typings with distinct eligibility rules.
-- **Lucid:** the shiny designation for Astral Beasts.
+**Project Nimmermore** is an independent, community-developed expansion for [Cobblemon](https://cobblemon.com/) on [NeoForge](https://neoforged.net/), created by **Esmae** for **Nimmerland SMP**. It introduces unique regional forms and establishes the foundation for future original Pokémon and gameplay mechanics.
 
-## Development status
+> [!IMPORTANT]
+> **Available Pokémon in v0.4.4-alpha:** **Astral Jirachi** and **Lucid Jirachi** only. Lucid Jirachi is Astral Jirachi's shiny variant, not a separate species. Other Astral Pokémon and original Soulbond Pokémon are not part of this release. Development-only test entities and unfinished systems may still be present in the mod.
 
-| Feature | Status |
-| --- | --- |
-| NeoForge mod foundation and automated builds | Compiled and startup tested |
-| Dreambond test species | In-game tested |
-| Manual awakening and reversion via interaction wheel | In-game tested |
-| Custom Dreambond effects and icon | Implemented; visual regression testing ongoing |
-| Automatic battle awakening and fainting reversion | Implemented; regression testing ongoing |
-| Friendship lock and trade reset | Implemented; edge-case testing ongoing |
-| Dreambound ability | Implemented; battle behavior needs further validation |
-| Soul and Glitch type registration and assets | Experimental; Soul recognized in summary |
-| Astral Jirachi and Lucid assets | Regional form, native move timelines and third-eye beams included |
-| Third typing | Form-driven Astral typing and existing Soulbond support |
-| Astral Move Affinity | Native TMs and Cobbreeding egg-move compatibility |
-| Custom Tera mechanics, crowns, shards and Z/Max integration | Planned / incomplete |
-| Universal Alpha eligibility | Planned; native compatibility to be verified |
+## Featured Pokémon: Astral Jirachi
 
-A successful compilation is not proof of correct runtime behavior. Experimental features are tested locally before release.
+Nimmermore's first playable regional form is a genderless Mythical Pokémon with **Steel / Fairy / Glitch** typing. Its **Lucid** form uses the same gameplay data with an exclusive shiny appearance.
 
-## Dreambond
+| Attribute | Details |
+| :-- | :-- |
+| Forms | Astral Jirachi; Lucid Jirachi (shiny) |
+| Typing | Steel / Fairy / Glitch |
+| Abilities | Serene Grace, Magic Guard |
+| Hidden Ability | Adaptability |
+| Gender | Genderless |
+| Base stat total | **777** |
+| EV yield | 3 Special Attack |
 
-Dreambond is intended for eligible Nimmermore Pokémon with maximum friendship (255). It requires no held item, Mega Stone or Key Stone. The current development species supports manual awakening and reversion using the interaction wheel, automatic awakening on battle entry and reversion on fainting. The Dreambound ability replaces the original ability while awakened and the original ability is restored on reversion.
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
+| --: | --: | --: | --: | --: | --: |
+| 127 | 77 | 117 | 177 | 147 | 132 |
 
-The test form has 435 base stat points, up from 325 (+110). Dreambound is intended to provide full-HP survival and protection against status conditions, flinching, forced switching and opposing stat reductions. Complete battle and ability-replacement coverage remains under testing.
+### Included features
 
-## Astral Jirachi
+- Dedicated Astral and Lucid models, textures, emissive details and particles.
+- Native Jirachi animation integration, shared halo and Glitch motion, and form-specific visual effects.
+- Automatic regional-form naming: Astral for the regular regional form and Lucid for its shiny variant. Player nicknames take precedence.
+- An additional natural Glitch type.
+- **Astral Move Affinity:** matching registered Steel, Fairy and Glitch moves become eligible through Cobblemon's TM system. Existing TMs take priority; Nimmermore can provide recipes for eligible moves without TM definitions. Original Jirachi moves remain available. Specific battle-side move restrictions still apply.
 
-The `astral` aspect now names any regional form automatically. Shiny Astral Pokémon display as Lucid. Player nicknames take priority. Ordinary species and their shinies keep their usual names. See [model and naming details](docs/ASTRAL-JIRACHI-INTEGRATION.md).
+For rendering, animations and resource-pack integration, see the [Astral Jirachi technical documentation](docs/ASTRAL-JIRACHI-INTEGRATION.md).
 
-Nimmermore’s mascot is a genderless Mythical regional form with Steel, Fairy and Glitch typing.
-Its base stats are **127 HP / 77 Attack / 117 Defense / 177 Special Attack / 147 Special Defense / 132 Speed**
-for an exclusive **777 BST**. Its abilities are Serene Grace, Magic Guard, and hidden Adaptability.
-It retains standard Jirachi’s learnset and yields 3 Special Attack EVs. Lucid Jirachi uses the standard shiny flag and shares
-the Astral form’s gameplay data.
+## Compatibility and requirements
 
-## Custom typings and Move Affinity
+| Component | Version | Requirement |
+| :-- | :-- | :-- |
+| [Minecraft](https://www.minecraft.net/) | 1.21.1 | Required |
+| [NeoForge](https://neoforged.net/) | 21.1.265 | Target loader |
+| [Java](https://adoptium.net/temurin/releases/?version=21) | 21 | Required |
+| [Cobblemon](https://cobblemon.com/) | 1.8.4 | Required |
+| [Mega Showdown](https://modrinth.com/mod/mega-showdown) | 1.4 | Required |
+| [Lost Lore](https://modrinth.com/mod/lost-lore) | 3.2.0 | Required |
+| [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge) | Compatible 1.21.1 release | Required |
+| [Architectury API](https://modrinth.com/mod/architectury-api) | Compatible NeoForge 1.21.1 release | Required |
+| [Accessories](https://modrinth.com/mod/accessories) | Compatible NeoForge 1.21.1 release | Required, including its dependencies |
+| [Cobbreeding](https://modrinth.com/mod/cobbreeding) | 2.4.1 | Optional |
+| [Sodium](https://modrinth.com/mod/sodium) | Compatible 1.21.1 release | Optional |
 
-Add the `astral` aspect to a regional form. Set its primary and optional secondary type in the form data.
-For a third type, add one `astral_third_type_<type>` form label. Use Glitch for Astral forms only.
-Nimmermore species labeled `soulbond` retain their additional Soul type. Soul and Glitch are neutral
-offensively and defensively.
+**Sodium:** v0.4.4-alpha fixes per-face texture rendering issues with Sodium enabled. A previous temporary workaround using `mixin.features.render.entity=false` is no longer needed *solely for Nimmermore*. See [Sodium compatibility notes](docs/SODIUM.md).
 
-Astral forms can learn any registered move matching one of their natural types through Cobblemon’s TM
-system. When a matching move has no TM definition, Nimmermore adds a native TM Machine recipe using
-eight amethyst shards and three glowstone dust. Existing recipes take priority. Cobbreeding can pass down
-matching moves under its existing pairing and inheritance rules. Jirachi is in the Undiscovered egg group.
-Temporary combat types and Terastallization do not change affinity. Individual moves still follow
-Showdown’s conditions for their effects or availability in battle.
+## Installation
 
-## Compatibility
+1. Download the matching `.jar` from [Releases](https://github.com/eslithquinn-ux/Project-Nimmermore/releases), or obtain a test build from [GitHub Actions](https://github.com/eslithquinn-ux/Project-Nimmermore/actions/workflows/build.yml).
+2. Install the required dependencies listed above.
+3. Place the Nimmermore JAR in the `mods` directory on **both the server and every client**.
+4. Ensure the **same Nimmermore build** is installed on both sides.
+5. Back up your world and test on a separate server or instance before deploying to a production world.
 
-**Sodium is optional.** Version 0.4.4-alpha handles Nimmermore’s per-face textures with Sodium’s defaults. If you added `mixin.features.render.entity=false` solely for the earlier Jirachi workaround, you can remove that line and restart Minecraft to restore Sodium’s entity optimizations. Keep any unrelated settings. See [the rendering notes and checks](docs/SODIUM.md).
+> [!WARNING]
+> **Alpha software:** this version changes Cobblemon species/form synchronization and contains experimental gameplay systems. Successful automated tests do not guarantee runtime or multiplayer stability. Do not mix versions between client and server.
 
-| Component | Development target |
-| --- | --- |
-| Minecraft | 1.21.1 |
-| NeoForge | 21.1.265 |
-| Java | 21 |
-| Cobblemon | 1.8.4 |
-| Mega Showdown | Required, 1.4 |
-| Lost Lore | Required, 3.2.0 |
-| Cobbreeding | Optional, 2.4.1 |
+### Administrator commands
 
-Install the JAR on both client and server alongside Cobblemon, Kotlin for Forge, Mega Showdown, Lost Lore, Architectury API, and Accessories with its required dependencies.
-
-## Build and installation
-
-1. Open [GitHub Actions](https://github.com/eslithquinn-ux/Project-Nimmermore/actions).
-2. Select a successful **Build Nimmermore** run for the desired branch.
-3. Download the `nimmermore-alpha` artifact and extract the JAR.
-4. Replace the previous Nimmermore JAR in a local test instance. Do not install experimental builds on the live SMP without testing.
-
-Install matching Nimmermore versions on both ends so the client can decode Astral form typing.
-
-## Development testing
+Give yourself the included forms (requires the necessary command permissions):
 
 ```mcfunction
-/pokegive @s nimmermore:dreambond_test friendship=255
-/dreambond 1
 /pokegive @s jirachi astral level=100
 /pokegive @s jirachi astral shiny level=100
 ```
 
-The Dreambond command toggles the eligible Pokémon in party slot 1 when conditions allow. Test summary icons, awakening, reversion, battles, fainting, PC storage, trading and shiny preservation. Custom Tera commands and Alpha properties remain experimental.
+## Current development status
 
-## Roadmap
+The following systems exist as development work or future plans and **must not be treated as production-ready features** of the public alpha:
 
-- Complete Astral and Soulbond species assets and gameplay data.
-- Verify Soul battle behavior, permanent typing and all relevant UI screens.
-- Enforce Glitch and Soul eligibility, including Tera assignment.
-- Implement and balance custom moves, Tera crowns, shards and Z/Max mechanics.
-- Evaluate the proposed Soul stat multiplier.
-- Extend native Alpha compatibility to all Pokémon categories.
-- Continue friendship, Dreambond and multiplayer regression testing.
+| Area | Status |
+| :-- | :-- |
+| Astral / Lucid Jirachi | Included; runtime regression testing continues |
+| Astral third typing and TM Move Affinity | Implemented; testing continues |
+| Dreambond transformations and Dreambound ability | Experimental test implementation; not a released Pokémon feature |
+| Soul type and Soulbond species | Experimental foundations; original species not yet released |
+| Custom Terastallization and additional battle integrations | Planned or incomplete |
+| Universal Alpha compatibility | Planned |
 
-## Development workflow
+See [DREAMBOND-TEST.md](DREAMBOND-TEST.md) for experimental test coverage and the [creator guide](docs/CREATOR-GUIDE.md) for species data workflows.
 
-Builds for pushes to `main` appear in GitHub Actions. The workflow compiles the mod and validates the packaged Astral Jirachi resources.
+## Documentation
 
-## Credits
+- [Changelog](CHANGELOG.md)
+- [Astral Jirachi: models, effects and integration](docs/ASTRAL-JIRACHI-INTEGRATION.md)
+- [Creating new Pokémon](docs/CREATOR-GUIDE.md)
+- [Naming and model update notes](docs/NAMING-UPDATE.md)
+- [Sodium rendering compatibility](docs/SODIUM.md)
+- [Wild battle fixes and rollback](docs/WILD-BATTLES.md)
+- [Dreambond testing checklist](DREAMBOND-TEST.md)
+- [Licensing and attribution](LICENSING.md)
 
-Created by Esmae for Nimmerland SMP. Built for Cobblemon and NeoForge, with planned and experimental Mega Showdown integrations. Pokémon and third-party project names belong to their respective owners. Nimmermore is an independent fan project.
+## Development and reporting issues
+
+Automated builds run through [GitHub Actions](https://github.com/eslithquinn-ux/Project-Nimmermore/actions/workflows/build.yml). The workflow builds the mod, runs regression checks, validates resources, and uploads a test artifact.
+
+Please use [GitHub Issues](https://github.com/eslithquinn-ux/Project-Nimmermore/issues) for bug reports. Include the Nimmermore version, Minecraft/NeoForge and Cobblemon versions, relevant logs, and steps to reproduce the issue.
+
+## Credits and licensing
+
+Created by **Esmae** ([eslithquinn-ux](https://github.com/eslithquinn-ux)) for **Nimmerland SMP**.
+
+Original source code is licensed under the [MIT License](LICENSE). Original artwork and assets owned by Esmae are licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSING.md](LICENSING.md) for scope, exclusions and attribution conditions.
+
+Project Nimmermore is an independent fan project. Pokémon and third-party project names and assets remain the property of their respective owners; no affiliation or endorsement is implied.
