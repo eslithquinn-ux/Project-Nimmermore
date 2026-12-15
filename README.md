@@ -6,7 +6,7 @@
 
 *One World. One Community. Endless Stories.*
 
-[![Version](https://img.shields.io/badge/version-0.4.4--alpha-orange)](https://github.com/eslithquinn-ux/Project-Nimmermore/releases)
+[![Version](https://img.shields.io/badge/version-0.4.5--alpha-orange)](https://github.com/eslithquinn-ux/Project-Nimmermore/releases)
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-62B47A)](https://www.minecraft.net/)
 [![NeoForge](https://img.shields.io/badge/NeoForge-21.1.265-E46B38)](https://neoforged.net/)
 [![Cobblemon](https://img.shields.io/badge/Cobblemon-1.8.4-6481CF)](https://cobblemon.com/)
@@ -23,7 +23,7 @@
 **Project Nimmermore** is an independent, community-developed expansion for [Cobblemon](https://cobblemon.com/) on [NeoForge](https://neoforged.net/), created by **Esmae** for **Nimmerland SMP**. It introduces unique regional forms and establishes the foundation for future original Pokémon and gameplay mechanics.
 
 > [!IMPORTANT]
-> **Available Pokémon in v0.4.4-alpha:** **Astral Jirachi** and **Lucid Jirachi** only. Lucid Jirachi is Astral Jirachi's shiny variant, not a separate species. Other Astral Pokémon and original Soulbond Pokémon are not part of this release. Development-only test entities and unfinished systems may still be present in the mod.
+> **Available Pokémon in v0.4.5-alpha:** **Astral Jirachi** and **Lucid Jirachi** only. Lucid Jirachi is Astral Jirachi's shiny variant, not a separate species. Other Astral Pokémon and original Soulbond Pokémon are not part of this release. Development-only test entities and unfinished systems may still be present in the mod.
 
 ## Featured Pokémon: Astral Jirachi
 

@@ -96,9 +96,9 @@ The validator covers the generated formats, literal animation references and the
 ```sh
 python3 -m unittest discover -s scripts
 gradle clean build
-python3 scripts/verify_jar.py build/libs/nimmermore-0.4.4-alpha.jar
-python3 scripts/validate.py --mega libs/mega.jar --jar build/libs/nimmermore-0.4.4-alpha.jar
-python3 scripts/run_showdown.py --mega libs/mega.jar --mod build/libs/nimmermore-0.4.4-alpha.jar
+python3 scripts/verify_jar.py build/libs/nimmermore-0.4.5-alpha.jar
+python3 scripts/validate.py --mega libs/mega.jar --jar build/libs/nimmermore-0.4.5-alpha.jar
+python3 scripts/run_showdown.py --mega libs/mega.jar --mod build/libs/nimmermore-0.4.5-alpha.jar
 ```
 
 Use a fresh Minecraft 1.21.1 / NeoForge 21.1.265 test profile with the [required mods](../README.md#compatibility). Put one Nimmermore JAR in `mods` on each side. Enable commands in a disposable world and try the applicable commands.

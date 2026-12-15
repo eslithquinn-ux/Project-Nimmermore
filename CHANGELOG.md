@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.5-alpha
+
+- When Dreambound prevents a knockout, both battle participants see one localized lavender message with the Pokémon’s nickname or species name. The message replaces the generic ability announcement for that activation. Dreambound’s trigger conditions and damage calculation are unchanged.
+
 ## 0.4.4-alpha · local test build
 
 - Fixed missing halos, tags and incorrect textures on models with per-face UVs when Sodium is enabled. The fix is client-side and requires no configuration override. Added [renderer checks](docs/SODIUM.md).
