@@ -8,9 +8,13 @@ An independent Cobblemon expansion by **Esmae**, developed for Nimmerland SMP.
 
 **Start here** · [Jirachi effects](docs/ASTRAL-JIRACHI-INTEGRATION.md) · [Create a Pokémon](docs/CREATOR-GUIDE.md) · [Wild battle fix and rollback](docs/WILD-BATTLES.md) · [Naming and models](docs/NAMING-UPDATE.md) · [Dreambond checklist](DREAMBOND-TEST.md)
 
-This build changes the Cobblemon species and form packets. Install exactly the same build on both sides. Use a disposable world.
+This build changes the Cobblemon species and form packets. Install exactly the same build on both sides. Back up your world and test on a separate instance before deploying to a live server.
 
-## Project vision
+## Currently included Pokémon
+
+**Astral Jirachi and Lucid Jirachi are the only playable custom Pokémon forms included in this alpha.** Lucid Jirachi is the shiny version of Astral Jirachi, not a separate species. No other Astral forms or original Soulbond Fakémon are available as finished content yet. The bundled Dreambond test species is a development placeholder, not a released Pokémon.
+
+## Project vision (planned expansion)
 
 - **Astral Beasts:** exclusive regional forms of existing Pokémon, with custom models, textures, compatible original-species animations and selected new typings.
 - **Soulbonds:** original community-created Fakémon with unique identities and legendary-tier ambitions.
