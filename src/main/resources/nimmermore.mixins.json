@@ -8,6 +8,7 @@
     "MovesMixin",
     "ShowdownMovesetMixin",
     "DreambondBattleMixin",
+    "DreamboundSurvivalMixin",
     "WildBattleTargetMixin",
     "FormDataTypesMixin",
     "ActionEffectsMixin",

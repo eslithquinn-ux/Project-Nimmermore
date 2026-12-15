@@ -45,3 +45,14 @@ sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
     }
     tasks.named('check') { dependsOn regression }
 }
+
+// Exercise the pinned Cobblemon message parser without starting Minecraft.
+def survivalRegression = tasks.register('survivalRegression', JavaExec) {
+    group = 'verification'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath + sourceSets.main.runtimeClasspath + sourceSets.main.compileClasspath
+    workingDir = layout.buildDirectory.get().asFile
+    mainClass = 'dev.nimmermore.SurvivalRegression'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+}
+tasks.named('check') { dependsOn survivalRegression }
