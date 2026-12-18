@@ -2,7 +2,7 @@
 
 # Project Nimmermore
 
-**A Cobblemon expansion for Nimmerland SMP**
+**Meet [Astral Jirachi](#featured-pokémon-astral-jirachi) and its Lucid shiny form in Nimmerland SMP.**
 
 *One World. One Community. Endless Stories.*
 
@@ -20,10 +20,10 @@
 
 ## Overview
 
-**Project Nimmermore** is an independent, community-developed expansion for [Cobblemon](https://cobblemon.com/) on [NeoForge](https://neoforged.net/), created by **Esmae** for **Nimmerland SMP**. It introduces unique regional forms and establishes the foundation for future original Pokémon and gameplay mechanics.
+**Project Nimmermore** is an independent [Cobblemon](https://cobblemon.com/) expansion by **Esmae** for **Nimmerland SMP** on [NeoForge](https://neoforged.net/). Nimmerland’s regional forms are called **Astral Pokémon**. Their shiny variants are called **Lucid**.
 
 > [!IMPORTANT]
-> **Available Pokémon in v0.4.5-alpha:** **Astral Jirachi** and **Lucid Jirachi** only. Lucid Jirachi is Astral Jirachi's shiny variant, not a separate species. Other Astral Pokémon and original Soulbond Pokémon are not part of this release. Development-only test entities and unfinished systems may still be present in the mod.
+> **Version 0.4.5-alpha** includes one playable regional form, **Astral Jirachi**. **Lucid Jirachi** is its shiny variant. Other Astral Pokémon and original Soulbond Pokémon are outside this release. Development-only test entities and unfinished systems may still be present in the mod.
 
 ## Featured Pokémon: Astral Jirachi
 
